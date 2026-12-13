@@ -1,0 +1,155 @@
+.header,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.header {
+  justify-content: space-between;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  margin-top: var(--ws-gap);
+  border-block: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.identity,
+.training {
+  padding: calc(var(--ws-gap) * 1.5);
+}
+
+.identity {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--ws-gap);
+  background: var(--color-surface);
+}
+
+.name {
+  margin-bottom: 0.25rem;
+  font: 800 2.25rem/1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.bio {
+  white-space: pre-wrap;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.identity > p:last-child {
+  margin-top: auto;
+}
+
+.training dl {
+  margin-top: var(--ws-gap);
+}
+
+.training dl > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding-block: var(--ws-pad);
+  border-top: 1px solid var(--color-border);
+}
+
+.training dd {
+  font-weight: 550;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ws-pad) 1rem;
+  container-type: inline-size;
+}
+
+.form :is(p, fieldset, .full),
+.actions {
+  grid-column: 1 / -1;
+}
+
+.form label,
+.pictures legend {
+  font-weight: 550;
+}
+
+.form label {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.form :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+}
+
+.pictures button {
+  display: inline-flex;
+  border: 2px solid transparent;
+  border-radius: var(--radius-field);
+  padding: 0.25rem;
+  margin: 0.5rem 0.75rem 0 0;
+  transition: background var(--duration-hover), border-color var(--duration-hover);
+}
+
+.pictures button:hover {
+  background: var(--color-hover);
+}
+
+.pictures button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+}
+
+.actions {
+  justify-content: end;
+  padding-top: var(--ws-pad);
+  border-top: 1px solid var(--color-border);
+}
+
+.error {
+  font-size: 0.8125rem;
+  color: var(--color-warning);
+}
+
+@container (width < 24rem) {
+  .form label {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width < 56rem) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .identity,
+  .training {
+    padding: var(--ws-pad);
+  }
+
+  .training {
+    padding-inline: 0;
+    padding-top: calc(2 * var(--ws-pad));
+  }
+}
+
+@media (width < 34rem) {
+  .training dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .actions > button {
+    flex: 1 1 auto;
+  }
+}

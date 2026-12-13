@@ -32,4 +32,4 @@ Development gate, shared header, route shells and common controls. Added lucide-
 Targeted navigation lint passed. Initial repository typecheck saw unresolved imports in work in progress for sibling screens. Repeat after provider integration.
 
 ## Next Action
-The typed preview and adapter are connected. All 13 initial tests passed, covering civil dates, storage, folder operations and edits. Connect Profile, Home and Timeline to this data.
+Shared imports now resolve. Profile editing and sample avatars are wired. Targeted Profile lint passed. Fix the separate rail memoization lint finding and finish Home.
