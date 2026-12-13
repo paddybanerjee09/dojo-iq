@@ -45,6 +45,12 @@ Use a 4px spacing unit. Use 8–12px within groups, 16–24px between controls o
 
 **Account pages.** Give the mark and the task separate regions on wide screens. Stack them below 56rem and switch to a compact horizontal mark on short screens. Keep the return link visible. Give providers equal space on white with official local artwork and their prescribed typography where available. Keep disabled states legible and state the reason in text. Reserve loading and error treatments for real provider states.
 
+**Athlete workspace.** Keep the public frame, sticky header dimensions and disclosure breakpoint. Center Home, Timeline and Directory in the header. Keep the gear and avatar available on small screens. Use the [workspace controls and spacing](src/app/app/workspace.css) with Inter at 14px for working rows, 12–13px for supporting labels and Barlow Condensed for section headings and key totals. Comfortable and compact density adjust spacing between groups while retaining control sizes.
+
+**Activity and history.** Use green intensity only for submission frequency. Pair it with a mark on active days, an outline for today and a readable day summary. In Timeline, a red diamond marks today. Use the lighter blue derived from brand blue for video dots and chart data, with an underline and tint for the chosen date. Keep the rail and activity matrix scrollable within their own bounds. Stack calendars on narrow screens and use counts with accessible details when titles will not fit.
+
+**Record inspection.** Use neutral video placeholders with a duration overlay until thumbnails exist. Put inspectors and editors in right-side sheets that fill the narrow viewport. Use native dialogs for confirmation, return focus on dismissal and offer visible menu alternatives to dragging. Honor both the application setting and system preference for reduced motion.
+
 **Analysis screens.** Give footage the largest region. Keep navigation compact, with clear section names, consistent icons and visible current-page indicators. Group playback, timeline and overlay controls around the viewport. Align supporting values and group related measurements in an inspection panel. Let secondary details expand on demand. Keep headings subordinate to the footage.
 
 **Small screens.** Recompose the grid. Collapse secondary navigation, stack inspection panels, keep playback and primary actions within reach, and prevent horizontal page overflow. Check narrow, landscape and zoomed layouts.

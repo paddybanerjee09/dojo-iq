@@ -15,6 +15,12 @@ pnpm dev
 
 Open the [landing page](https://localhost:3000), [Log In](https://localhost:3000/login) or [Create Account](https://localhost:3000/signup). Public pages and the build work without environment variables.
 
+### Athlete workspace preview
+
+Open [the workspace](https://localhost:3000/app) directly during development. No sign-in or Supabase project is needed. Explore a fictional athlete's activity, open a day in Timeline and locate its video records in Directory. The [workspace guide](dojo-vault/features/athlete-workspace.md) covers all five screens and keyboard controls.
+
+Use only sample information. Saved edits live in this browser profile under the development origin. In [Settings → Development](https://localhost:3000/app/settings?section=development), empty the history or reset the entire preview. Exit preview returns to the landing page. Production rejects workspace routes.
+
 ### HTTPS
 
 `pnpm dev` binds to localhost using [Next.js development HTTPS](https://nextjs.org/docs/app/api-reference/cli/next#using-https-during-development). On first use, Next downloads mkcert and may prompt to install its development CA into the local trust store. Approve only on a development machine you control. Restart the browser if needed. Keep the generated `certificates/` directory and the mkcert CA key private. If setup fails or Next reports an insecure fallback, stop the server and resolve certificate trust before continuing. Never bypass verification.
@@ -31,7 +37,9 @@ In production, terminate TLS at the hosting platform or reverse proxy. Redirect 
 | `pnpm dev` | Start the Next.js HTTPS development server on localhost |
 | `pnpm lint` | Check source and configuration with ESLint |
 | `pnpm typecheck` | Generate route types and run strict TypeScript checks |
+| `pnpm test` | Run workspace domain tests using Node's TypeScript support |
 | `pnpm build` | Produce the production build |
+| `pnpm test:production` | Check public pages and production workspace denial on a loopback server after building |
 | `pnpm start` | Serve a completed production build behind the TLS endpoint |
 
 ## Supabase
@@ -56,7 +64,7 @@ No cloud project, tables, policies or buckets are provisioned by this repository
 | [src/app](src/app/) | App Router, root layout, page, icon and global Tailwind tokens |
 | [public/assets](public/assets/) | Original logo in lossless WebP and local provider artwork |
 | [src/lib/supabase](src/lib/supabase/) | Browser and server access to Auth, Postgres and Storage |
-| [src/features](src/features/) | Landing and authentication components, copy and scoped styles |
+| [src/features](src/features/) | Landing, authentication and athlete workspace code and styles |
 | [src/components/ui](src/components/ui/), [src/hooks](src/hooks/), [src/types](src/types/) | Shared UI, hooks and types as needed |
 | [UI_GUIDE.md](UI_GUIDE.md) | Visual system, interaction and accessibility conventions |
 | [dojo-vault](dojo-vault/) | Human-readable Markdown memory |
