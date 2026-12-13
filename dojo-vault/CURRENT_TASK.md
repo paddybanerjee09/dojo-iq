@@ -1,6 +1,6 @@
 # Current Task
 
-Status: In Progress
+Status: Verification
 Last Updated: 2026-12-13
 
 ## Objective
@@ -31,6 +31,7 @@ Ship the authenticated, local four-mode video analysis journey from Home through
 - No OpenAI key detected. Test the integration without private data and keep local reporting independent.
 
 ## Verification Status
+- Reviewed report screens at 1340 and 375 px. Verified mobile sticky replay with reduced motion, fresh overlay data and corrected metrics. The isolated browser flow also renamed and moved the recording, reopened the same report ID, deleted via Directory and verified a 404. Production build and signed-out page, RSC and API exclusions passed.
 - The corrected dual launcher reached DirectML and Next HTTPS. The first browser mark used a box from a different timestamp. The tracker signalled loss. Selecting at the reviewed 0.90 s anchor produced the expected straight at 0.60 s. Chrome exercised frame stepping, correction, refresh and Directory and Timeline links with the real worker and isolated Supabase protocol double.
 - All 57 Python checks passed including the licensed service flow. Addressed cancellation before external transmission and while queued, recovery from a lost start response, and owner-verified local cleanup for remote deletes. Measured all four licensed reference intervals on the integrated pipeline.
 - Vision tests cover camera quality, VFR rotation, crossing, cut recovery, cancellation and CPU fallback. A synthetic 180 s 1080p clip converted to a 31.85 MB 720p proxy with intact duration and end seek. Full-length inference remains unmeasured.
@@ -41,4 +42,4 @@ Ship the authenticated, local four-mode video analysis journey from Home through
 - Wizard checks with isolated client calls passed on keyboard and touch. The first integrated launcher health check timed out under concurrent tests and the browser could not connect. Extended cold-start allowance. Full checks and live worker browser flow pending.
 
 ## Next Action
-Complete end-to-end checks, review the staged milestones, document measured behavior and clean up temporary test services.
+Finish full-length inference and repository checks, verify the documented localhost launcher and finalize durable documentation.

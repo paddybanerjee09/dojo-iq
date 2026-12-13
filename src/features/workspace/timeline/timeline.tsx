@@ -35,6 +35,9 @@ function VideoDetails({ video, close }: { video: VideoRecord; close: () => void 
         {video.tags.length > 0 && <><dt>Tags</dt><dd>{video.tags.join(", ")}</dd></>}
         {video.notes && <><dt>Notes</dt><dd>{video.notes}</dd></>}
       </dl>
+      {video.localAnalysis && <Link className="ws-btn mr-2" href={"/app/analysis/" + video.id}>
+        Open analysis
+      </Link>}
       <Link href={locate(video)} className="ws-btn ws-primary">
         <FolderOpen size={17} aria-hidden="true" /> View in Directory
       </Link>

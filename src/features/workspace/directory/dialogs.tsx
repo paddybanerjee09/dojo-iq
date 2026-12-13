@@ -213,6 +213,9 @@ export function Inspector({ video, close, locate }: {
       ) : (
         <div className={`${styles.info} ws-enter`}>
           <Player video={video} />
+          {video.localAnalysis && <Link className="ws-btn ws-primary" href={"/app/analysis/" + video.id}>
+            Open analysis
+          </Link>}
           <h3 className="ws-heading">{video.name}</h3>
           <div className={styles.actions}>
             <button className="ws-btn" onClick={() => { setEditing(true); setSaved(false); }}>
