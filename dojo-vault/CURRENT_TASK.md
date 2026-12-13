@@ -1,6 +1,6 @@
 # Current Task
 
-Status: In Progress
+Status: Verification
 Last Updated: 2026-12-13
 
 ## Objective
@@ -37,4 +37,6 @@ The hosted isolation test used a rolled-back transaction with two temporary user
 Email signup, login, code exchange, local sign-out, session refresh and landing links implemented. Scoped lint and callback origin checks passed. Google and Apple only appear for explicitly configured providers.
 
 ## Next Action
-Complete browser and production verification of the account, onboarding and upload paths. A second dev server could not share the default build lock, so the loopback fixture uses an isolated build path temporarily.
+First sign-in and profile validation passed scoped checks. Headless Chrome reached the empty athlete home, Directory and signed-in landing CTAs with a temporary local Auth and Storage fixture. The initial browser attempt hit an existing dev server lock. The fixture now uses an isolated build path temporarily.
+
+Finish upload, deletion and sign-out checks. Confirm hosted Auth availability after a failed public endpoint request. Revert isolated dev setup, run production smoke tests and reconcile documentation.
