@@ -3,6 +3,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 
 export async function proxy(request: NextRequest) {
+  // The isolated preview never reads or refreshes a real session.
+  if (/^\/app(?:\/|$)/.test(request.nextUrl.pathname)) {
+    return process.env.NODE_ENV === "development"
+      ? NextResponse.next()
+      : new NextResponse(null, { status: 404 });
+  }
+
   if (
     !process.env.NEXT_PUBLIC_SUPABASE_URL ||
     !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
