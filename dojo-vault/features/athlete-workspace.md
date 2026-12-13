@@ -20,7 +20,7 @@ The five routes share a [header](../../src/features/workspace/shell.tsx) and [pr
 - [Upload Video](../../src/features/workspace/directory/upload-button.tsx) opens from Home or Directory. Choose an MP4, MOV or WebM file up to 50 MiB. The browser must be able to read its video metadata. Duration rounds up to whole seconds.
 - Confirm the name, training date and time, martial art, training type and folder. The initial folder is the Directory root on Home or the current folder in Directory. Add optional tags and notes.
 - The [upload](../../src/features/workspace/upload.ts) writes to the private `training-videos` bucket under `<account UUID>/<video UUID>` and then inserts the record. Renaming a video or moving it between folders leaves the object key unchanged.
-- Choose **Load video** in the Directory inspector. The [player](../../src/features/workspace/directory/player.tsx) downloads the full file with the athlete’s session, gives the browser a temporary blob URL for native playback and revokes it on cleanup. Playback depends on browser codec support. There is no transcoding, automated analysis or sharing.
+- Choose **Load video** in the Directory inspector. The [player](../../src/features/workspace/directory/player.tsx) downloads the full file with the athlete’s session, gives the browser a temporary blob URL for native playback and revokes it on cleanup. Playback depends on browser codec support. Standard uploads keep their original format. The [analysis launcher](video-analysis.md) adds **Analyze Video** to Home. A confirmed analysis saves a silent H.264 copy. Open its local report in Directory or Timeline on the same computer. Changing the video name, training date or folder keeps the original analysis ID and submission date.
 
 ## Directory
 

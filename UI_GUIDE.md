@@ -76,7 +76,7 @@ Define default, hover, active, focus-visible, disabled and applicable loading st
 
 ## Data and footage
 
-These conventions apply when analysis capabilities exist.
+Start analysis with four large, single-choice radio cards and an explicit Continue action. Keep the file picker on the following screen. Red identifies You, blue identifies the other participant and gold outlines equipment. Pair every color with a label. Keep constrained video and overlay dimensions identical. Show estimates with hollow event markers and reviewed events with filled markers. Provide a full-size keyboard and touch alternative in the event list. On phones, keep playback above the selected evidence while scrolling. Keep opt-in interpretation separate from local results.
 
 - Show direct observations, estimates, classifications, confidence and unavailable values distinctly. Describe the measurement method or uncertainty where useful. Never present inferred force, speed, power or technique quality as established truth.
 - Prefer aligned rows, legible axes, shared scales, concise labels, restrained gridlines and mostly monochrome charts. Keep line styles and red/blue identifiers consistent. Label sessions clearly without implying a competition.

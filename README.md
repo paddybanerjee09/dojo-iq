@@ -2,7 +2,7 @@
 
 Computer vision and biomechanical performance analysis for martial artists.
 
-The [landing page](dojo-vault/features/landing-page.md) leads to [account creation](dojo-vault/features/authentication-ui.md) and the [athlete workspace](dojo-vault/features/athlete-workspace.md). Athletes can upload, organize and review private footage. Pose estimation and technique analysis are planned.
+The [landing page](dojo-vault/features/landing-page.md) leads to [account creation](dojo-vault/features/authentication-ui.md) and the [athlete workspace](dojo-vault/features/athlete-workspace.md). Athletes can upload, organize and review private footage. The [local analysis release](dojo-vault/features/video-analysis.md) adds pose tracking, time-linked estimates and optional interpretation.
 
 ## Local development
 
@@ -19,6 +19,37 @@ Open the [landing page](https://localhost:3000), [Log In](https://localhost:3000
 
 [Create an account](https://localhost:3000/signup) or [open the workspace](https://localhost:3000/app). Complete the profile questions on first sign-in. Training history starts empty. Upload an MP4, MOV or WebM clip up to 50 MiB. The browser must support its codec. Open a video in Directory and select Load video for private playback.
 
+## Local video analysis
+
+On Windows, configure the existing Supabase workspace as described below. Install Node, pnpm and [uv](https://docs.astral.sh/uv/). Run these once from the repository root in PowerShell.
+
+```powershell
+pnpm install --frozen-lockfile
+powershell -NoProfile -ExecutionPolicy Bypass -File .\worker\setup.ps1
+```
+
+Stop any other Dojo server on ports 3000 or 3443. Start the web app and worker together.
+
+```powershell
+pnpm analysis:dev
+```
+
+Open [Home](https://localhost:3000/app), sign in and choose **Analyze Video**. Use Ctrl+C in the launcher to stop both services. The standard `pnpm dev` remains available for web-only development. Production excludes the analysis flow.
+
+The launcher checks the worker before opening Next.js. Allow time for the initial ONNX driver compilation. Port 8765 must be free on IPv4 loopback. Use `DOJO_WORKER_PORT` to select a different free port. This configuration targets Windows x64, Python 3.13 and DirectML adapter 1 on the development laptop. For a different GPU try `$env:DOJO_VISION_DEVICE="0"`. For CPU set it to `"cpu"` before starting. For missing weights or incompatible libraries rerun setup. Plan for several GB of free space for dependencies and local videos. The tested laptop has 16 GB RAM and a 6 GB RTX 3050.
+
+Choose a single-track MP4, MOV or WebM up to 1 GiB and 10 min, 1–120 fps and 4096×2160 in either orientation. The selected range must be at least half a second. Use square pixels, cardinal rotation and a supported decoder. If playback preparation fails, export a shorter H.264 MP4. Scrub to a clear frame and check identity in the preview. Add new anchors near ambiguity or after camera cuts. Interrupted jobs can be reopened from Directory and retried.
+
+The full original, local proxy and analysis stay in the Windows account's local app data until deletion. Confirming a submission saves a silent, downscaled proxy and details to the existing private Supabase library. Use **Delete** in Directory to remove a session. Run the local launcher again after deleting elsewhere to reconcile files. For optional interpretation only, set `OPENAI_API_KEY` and optionally `OPENAI_ANALYSIS_MODEL` in `.env.local` and restart. Each external request requires consent and can incur API charges. The local report works without a key. See [privacy and recovery](dojo-vault/features/video-analysis.md) and [measured limitations](dojo-vault/research/analysis-baseline.md).
+
+```powershell
+.\worker\.venv\Scripts\python.exe worker\smoke.py --health
+.\worker\.venv\Scripts\python.exe worker\smoke.py --fixture
+.\worker\.venv\Scripts\python.exe -m pytest worker -q
+```
+
+The smoke fixture downloads a checksum-verified public clip. The optional real service test uses `DOJO_TEST_BAG` pointing to the licensed 960×540 bag fixture described in the reference checks. The other Python tests need no footage.
+
 ### HTTPS
 
 `pnpm dev` binds to localhost using [Next.js development HTTPS](https://nextjs.org/docs/app/api-reference/cli/next#using-https-during-development). On first use, Next downloads mkcert and may prompt to install its development CA into the local trust store. Approve only on a development machine you control. Restart the browser if needed. Keep the generated `certificates/` directory and the mkcert CA key private. If setup fails or Next reports an insecure fallback, stop the server and resolve certificate trust before continuing. Never bypass verification.
@@ -34,6 +65,7 @@ In production, terminate TLS at the hosting platform or reverse proxy. Redirect 
 | Command | Purpose |
 | --- | --- |
 | `pnpm install` | Install dependencies from the lockfile |
+| `pnpm analysis:dev` | Start local CV, authenticated report access and the HTTPS web app |
 | `pnpm dev` | Start the Next.js HTTPS development server on localhost |
 | `pnpm lint` | Check source and configuration with ESLint |
 | `pnpm typecheck` | Generate route types and run strict TypeScript checks |
