@@ -114,7 +114,7 @@ function Month({ selection }: { selection: Selection }) {
             return (
               <button key={day} data-away={!day.startsWith(month)}
                 disabled={day > selection.last || day < "1900-01-01"}
-                aria-label={`${label}, ${videos.length} videos`}
+                aria-label={`${label}, ${videos.length} ${videos.length === 1 ? "video" : "videos"}`}
                 aria-pressed={day === date} aria-current={day === today ? "date" : undefined}
                 onClick={() => select(day)} tabIndex={day === date ? 0 : -1}
                 {...videos.length > 0 && preview(() => (

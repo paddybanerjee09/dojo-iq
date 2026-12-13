@@ -9,7 +9,7 @@ import { ProfileEditor } from "./profile-editor";
 import styles from "./profile.module.css";
 
 export function Profile() {
-  const { data: { profile, preferences } } = useWorkspace();
+  const { data: { profile, preferences }, profileDraft } = useWorkspace();
   const editing = useSearchParams().get("edit") === "1";
   const details = [
     ["Primary martial art", profile.martialArt],
@@ -32,6 +32,7 @@ export function Profile() {
           <Pencil size={16} aria-hidden="true" /> Edit Profile
         </button>
       </div>
+      {profileDraft && !editing && <p className="ws-muted mb-4">You have unsaved changes. Open Edit Profile to resume.</p>}
       <div className={styles.content}>
         <section className={styles.identity}>
           <Avatar profile={profile} size={112} />

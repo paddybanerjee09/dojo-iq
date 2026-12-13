@@ -80,10 +80,18 @@ function navigate(event: KeyboardEvent, edit: () => void, remove: () => void) {
   event.preventDefault();
   const entries = Array.from(target.closest("[data-items]")!.querySelectorAll<HTMLElement>("[data-item]"));
   const index = entries.indexOf(target);
-  const top = entries[0].getBoundingClientRect().top;
-  const columns = entries.findIndex((entry) => entry.getBoundingClientRect().top !== top);
-  const step = ["ArrowUp", "ArrowDown"].includes(event.key) && columns > 0 ? columns : 1;
-  entries[index + (["ArrowLeft", "ArrowUp"].includes(event.key) ? -step : step)]?.focus();
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    entries[index + (event.key === "ArrowLeft" ? -1 : 1)]?.focus();
+    return;
+  }
+  // Folder and video rows can have different column counts.
+  const origin = target.getBoundingClientRect();
+  const direction = event.key === "ArrowUp" ? -1 : 1;
+  const rows = entries.map((entry) => ({ entry, rect: entry.getBoundingClientRect() }));
+  const adjacent = rows.filter(({ rect }) => direction * (rect.top - origin.top) > 1);
+  const distance = (rect: DOMRect) => Math.abs(rect.left + rect.width / 2 - origin.left - origin.width / 2);
+  adjacent.sort((a, b) => direction * (a.rect.top - b.rect.top) || distance(a.rect) - distance(b.rect));
+  adjacent[0]?.entry.focus();
 }
 
 export function Items({ items, list, order, sort, showPaths, selected, toggle, manage, open, drag, drop }: {

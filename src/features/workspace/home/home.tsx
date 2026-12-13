@@ -17,11 +17,12 @@ function totalTime(videos: VideoRecord[]) {
 }
 
 export function Home() {
-  const { today, data: { profile, preferences, videos, folders } } = useWorkspace();
+  const { today, timeline, data: { profile, preferences, videos, folders } } = useWorkspace();
   const submissions = groupVideos(videos, "submission", preferences.timezone);
   const { current, last } = streaks(submissions.keys(), today);
   const start = yearStart(today);
   const period = [...submissions.keys()].filter((date) => date >= start && date <= today);
+  const { longest } = streaks(period, today);
   const count = period.reduce((n, date) => n + submissions.get(date)!.length, 0);
   const recent = videos.toSorted((a, b) => b.submittedAt.localeCompare(a.submittedAt)).slice(0, 3);
   const sports = [profile.martialArt, ...profile.additionalArts].filter(Boolean);
@@ -71,12 +72,12 @@ export function Home() {
       <section className={styles.activity} aria-labelledby="activity">
         <div className={styles.row}>
           <h2 className="ws-heading" id="activity">Training activity</h2>
-          <Link href="/app/timeline">View Timeline <ArrowUpRight size={17} /></Link>
+          <Link href={timeline}>View Timeline <ArrowUpRight size={17} /></Link>
         </div>
         <div className={styles.summary}>
           <span><b>{count}</b> {count === 1 ? "submission" : "submissions"}</span>
           <span><b>{period.length}</b> active {period.length === 1 ? "day" : "days"}</span>
-          <span>Longest streak <b>{streaks(period, today).longest}</b> days</span>
+          <span>Longest streak <b>{longest}</b> {longest === 1 ? "day" : "days"}</span>
         </div>
         <Heatmap start={start} submissions={submissions} />
       </section>

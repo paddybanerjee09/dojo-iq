@@ -1,14 +1,20 @@
 "use client";
 
-import { Check, Undo2, X } from "lucide-react";
+import { Check, Info, Undo2, X } from "lucide-react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { localDate } from "./dates";
-import type { WorkspaceData } from "./model";
+import type { UserProfile, WorkspaceData } from "./model";
 import { previewStore } from "./preview";
 import { sampleWorkspace } from "./sample";
 
+type ProfileDraft = Omit<UserProfile, "years" | "additionalArts"> & { years: string; additionalArts: string };
+
 type Workspace = {
   data: WorkspaceData;
+  timeline: string;
+  profileDraft?: ProfileDraft;
+  setProfileDraft: (draft?: ProfileDraft) => void;
   today: string;
   reducedMotion: boolean;
   update: (patch: Partial<WorkspaceData>, message?: string, undo?: boolean) => void;
@@ -39,6 +45,12 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
 }
 
 function Preview({ children }: { children: ReactNode }) {
+  const path = usePathname();
+  const query = useSearchParams().toString();
+  const [timeline, setTimeline] = useState("/app/timeline");
+  const [profileDraft, setProfileDraft] = useState<ProfileDraft>();
+  const href = path + (query ? "?" + query : "");
+  if (path === "/app/timeline" && timeline !== href) setTimeline(href);
   const [now, setNow] = useState(() => new Date());
   const [snapshot, setSnapshot] = useState(() => {
     try {
@@ -48,7 +60,7 @@ function Preview({ children }: { children: ReactNode }) {
     }
   });
   const { data, error } = snapshot;
-  const [notice, setNotice] = useState<{ message: string; undo?: WorkspaceData }>();
+  const [notice, setNotice] = useState<{ message: string; undo?: WorkspaceData; info?: boolean }>();
   const systemReduced = useSyncExternalStore(subscribe, () => matchMedia(motion).matches);
   const reducedMotion = systemReduced || data.preferences.reducedMotion;
   const today = localDate(now.toISOString(), data.preferences.timezone);
@@ -83,11 +95,15 @@ function Preview({ children }: { children: ReactNode }) {
   }
 
   const value: Workspace = {
-    data, reducedMotion, today,
+    data, reducedMotion, today, timeline, profileDraft, setProfileDraft,
     update: (patch, message, undo) => save({ ...data, ...patch }, message, undo),
-    notify: (message) => setNotice({ message }),
-    reset: (empty) => save(empty ? { ...data, folders: [], videos: [] } : sampleWorkspace(new Date()),
-      empty ? "Training history cleared" : "Sample data restored", false, true),
+    notify: (message) => setNotice({ message, info: true }),
+    reset: (empty) => {
+      if (!empty) setProfileDraft(undefined);
+      setTimeline("/app/timeline");
+      save(empty ? { ...data, folders: [], videos: [] } : sampleWorkspace(new Date()),
+        empty ? "Training history cleared" : "Sample data restored", false, true);
+    },
   };
 
   return (
@@ -101,7 +117,8 @@ function Preview({ children }: { children: ReactNode }) {
         </div>}
         {children}
         {notice && <div role="status" className="ws-toast ws-enter">
-          <Check size={18} />{notice.message}
+          {notice.info || error ? <Info size={18} className="ws-muted" /> : <Check size={18} />}
+          {notice.message}
           {notice.undo && <button className="ws-btn" onClick={() => save(notice.undo!, "Change undone")}>
             <Undo2 size={16} />Undo
           </button>}

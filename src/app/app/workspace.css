@@ -54,6 +54,7 @@
 .ws-btn:disabled, .ws-icon:disabled { color: var(--color-secondary); border-color: var(--color-border); }
 .ws-skip { position: fixed; z-index: 20; left: 1rem; top: -5rem; padding: .75rem; background: var(--color-elevated); }
 .ws-skip:focus { top: .5rem; }
+.ws-skip:not(:focus) { clip-path: inset(50%); }
 .ws-pages { display: grid; grid-template-columns: repeat(3, 6.25rem); position: relative; }
 .ws-pages a { display: grid; place-content: center; min-height: 44px; font-size: .9375rem; font-weight: 550; color: var(--color-secondary); }
 .ws-pages :is(a:hover, a[aria-current]) { color: var(--color-primary); }
@@ -132,7 +133,8 @@
 html:has(.workspace[data-reduce="true"]),
 .workspace[data-reduce="true"] *,
 .workspace[data-reduce="true"] *::before,
-.workspace[data-reduce="true"] *::after {
+.workspace[data-reduce="true"] *::after,
+.workspace[data-reduce="true"] dialog::backdrop {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;

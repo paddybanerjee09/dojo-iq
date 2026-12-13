@@ -11,13 +11,13 @@ const pictures = [
 ];
 
 export function ProfileEditor({ onClose }: { onClose: () => void }) {
-  const { data: { profile }, update } = useWorkspace();
+  const { data: { profile }, update, profileDraft, setProfileDraft } = useWorkspace();
   const initial = {
     ...profile,
     additionalArts: profile.additionalArts.join(", "),
     years: profile.years?.toString() ?? "",
   };
-  const [draft, setDraft] = useState(initial);
+  const draft = profileDraft ?? initial;
   const [discard, setDiscard] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
@@ -32,9 +32,14 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
+  function finish() {
+    setProfileDraft(undefined);
+    onClose();
+  }
+
   function cancel() {
     if (dirty) setDiscard(true);
-    else onClose();
+    else finish();
   }
 
   function field(key: keyof typeof draft) {
@@ -45,7 +50,7 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
       "aria-invalid": Boolean(errors[key]),
       "aria-describedby": errors[key] ? `error-${key}` : undefined,
       onChange: (event: FormEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-        setDraft({ ...draft, [key]: event.currentTarget.value });
+        setProfileDraft({ ...draft, [key]: event.currentTarget.value });
         if (errors[key]) setErrors({ ...errors, [key]: "" });
       },
     };
@@ -89,7 +94,7 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
         stance: draft.stance.trim(),
       },
     }, "Profile saved");
-    onClose();
+    finish();
   }
 
   function error(key: string) {
@@ -105,7 +110,7 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
           {pictures.map(({ label, avatar }) => (
             <button type="button" key={label} title={label} aria-label={label}
               aria-pressed={draft.avatar === avatar}
-              onClick={() => setDraft({ ...draft, avatar })}>
+              onClick={() => setProfileDraft({ ...draft, avatar })}>
               <Avatar profile={{ ...profile, displayName: draft.displayName.trim() || profile.displayName, avatar }} size={48} />
             </button>
           ))}
@@ -163,7 +168,7 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
           <p className="ws-muted">Your edits to this profile will be lost.</p>
           <div className={styles.actions}>
             <button className="ws-btn" data-autofocus onClick={() => setDiscard(false)}>Keep editing</button>
-            <button className="ws-btn ws-primary" onClick={onClose}>Discard changes</button>
+            <button className="ws-btn ws-primary" onClick={finish}>Discard changes</button>
           </div>
         </Dialog>
       )}

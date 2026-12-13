@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { ChevronDown, LogOut, Menu, Settings, UserRound, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Wordmark } from "@/components/ui/brand";
@@ -13,19 +13,13 @@ import { useWorkspace, WorkspaceProvider } from "./provider";
 const pages = ["/app", "/app/timeline", "/app/directory"];
 
 function Header() {
-  const { data: { profile } } = useWorkspace();
+  const { data: { profile }, timeline } = useWorkspace();
   const pathname = usePathname();
-  const query = useSearchParams().toString();
   const active = pages.indexOf(pathname);
-  const [timeline, setTimeline] = useState("/app/timeline");
   const [menu, setMenu] = useState<"nav" | "account" | null>(null);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const account = useRef<HTMLButtonElement>(null);
-
-  if (active === 1 && query && timeline !== pathname + "?" + query) {
-    setTimeline(pathname + "?" + query);
-  }
 
   useEffect(() => {
     const element = header.current!;

@@ -120,7 +120,7 @@ export function Rail({ selection }: { selection: Selection }) {
               <div key={day} className={styles.tick} data-active={day === date}
                 data-major={major} data-current={day === today}
                 style={{ left: step * i, width: step }}>
-                <button aria-label={`${label}, ${videos.length} videos`}
+                <button aria-label={`${label}, ${videos.length} ${videos.length === 1 ? "video" : "videos"}`}
                   className={styles.tickDate} tabIndex={day === date ? 0 : -1}
                   aria-pressed={day === date} aria-current={day === today ? "date" : undefined}
                   onClick={() => select(day)}>
