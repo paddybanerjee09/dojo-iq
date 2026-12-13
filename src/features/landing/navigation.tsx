@@ -92,7 +92,10 @@ export function Navigation() {
       }}
     >
       <nav className={`frame ${styles.nav}`} aria-label="Main">
-        <Brand />
+        <div className={styles.brand}>
+          <Brand />
+          <span>In development</span>
+        </div>
         <button
           type="button"
           ref={toggle}

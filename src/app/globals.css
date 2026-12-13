@@ -64,6 +64,11 @@
 
   :where(a, button) {
     touch-action: manipulation;
+    scroll-margin-block: 0.5rem;
+  }
+
+  section[tabindex="-1"]:focus-visible {
+    outline-offset: -2px;
   }
 
   ::selection {
@@ -114,6 +119,27 @@
 
   .section-space {
     padding-block: clamp(4rem, 7vw, 7.5rem);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: inherit;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    transition: color var(--duration-hover);
+  }
+
+  .footer-links a:hover {
+    color: var(--color-primary);
+  }
+
+  .footer-links a:active {
+    color: var(--color-secondary);
   }
 
   .section-title {

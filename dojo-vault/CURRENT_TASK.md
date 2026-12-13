@@ -1,6 +1,6 @@
 # Current Task
 
-Status: In Progress
+Status: Verification
 Last Updated: 2026-12-13
 
 ## Objective
@@ -31,6 +31,8 @@ Build the public introduction and unavailable sign-in and registration interface
 
 - Show capabilities as four ruled descriptions beside the stance illustration. Let visitors toggle the joint overlay with a labeled native checkbox so the role of the pose landmarks is clear without suggesting real analysis.
 
+- Keep account links together in the narrow footer after a 375px screenshot showed an orphaned action. Compact the authentication identity for shorter viewports. Retain high contrast provider artwork with a shared visible lock notice, and preserve the original development status alongside the header branding to put the placeholder claims in context.
+
 ## Completed Work
 
 Read project guidance, architecture, product, feature, design and source. The branch was clean and memory idle. There is no automated test script.
@@ -42,9 +44,13 @@ Read project guidance, architecture, product, feature, design and source. The br
 
 ## Next Action
 
-Refine short mobile spacing, provider balance, footer wrapping, navigation focus, and in-development messaging based on screenshots. Then run the complete validation matrix, inspect production headers and reconcile documentation.
+Promote verified conventions and behavior to existing project guidance and the vault. Reset working memory to Idle after reviewing docs and checking paths. Leave the isolated HTTPS preview running.
 
 ## Verification Status
+
+Final pnpm typecheck, lint and build passed. All three pages prerendered. Verified production HSTS and compiled public-path exclusions. No existing test suite. Inspected Chrome layouts at the six requested widths, plus narrow, landscape and wide sizes. Final screenshots showed no overflow or clipping. Checked short mobile auth layouts, one-shot entry animations, mobile and desktop links, and static content without JavaScript. The design scan reported no findings. Production TLS termination and redirect must be set up at deployment.
+
+Keyboard checks covered skip, disclosure, focus transfer, outside dismissal and anchor selection. Tested every account destination. Provider activation sent zero requests and created no cookies. Reduced motion produced no animations and instant fragment navigation. White on red is 4.97:1, secondary on surface is 7.24:1, and red on surface is 3.68:1 for large display text and indicators.
 
 Login and signup are implemented. Typecheck passed. Both public pages rendered over trusted HTTPS at all six widths, with two disabled buttons, no fields, no external requests, no console errors, working mode links and a home link. A broad button count included a framework control, so the assertion was scoped to main.
 

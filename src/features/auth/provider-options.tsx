@@ -19,9 +19,9 @@ export function ProviderOptions({ state }: { state: ProviderState }) {
             {loading ? (
               <span className={styles.spinner} aria-hidden="true" />
             ) : id === "google" ? (
-              <Image src={image} width={20} height={20} unoptimized alt="" />
+              <Image src={image} width={18} height={18} unoptimized alt="" />
             ) : (
-              <Image src={image} width={204} height={37} unoptimized alt="" />
+              <Image src={image} width={216} height={40} unoptimized alt="" />
             )}
             <span className={id === "apple" && !loading ? "sr-only" : undefined}>{label}</span>
           </button>
