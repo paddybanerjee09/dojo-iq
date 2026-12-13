@@ -6,7 +6,7 @@ import { Brand } from "@/components/ui/brand";
 import { sections, type SectionId } from "./sections";
 import styles from "./navigation.module.css";
 
-export function Navigation() {
+export function Navigation({ signedIn }: { signedIn: boolean }) {
   const [current, setCurrent] = useState<SectionId>("home");
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -121,9 +121,9 @@ export function Navigation() {
             ))}
           </div>
           <div className={styles.account}>
-            <Link href="/login">Log In</Link>
-            <Link href="/signup" className="action action-primary min-h-11 px-5 text-sm">
-              Create Account
+            {!signedIn && <Link href="/login">Log In</Link>}
+            <Link href={signedIn ? "/app" : "/signup"} className="action action-primary min-h-11 px-5 text-sm">
+              {signedIn ? "Open Workspace" : "Create Account"}
             </Link>
           </div>
         </div>

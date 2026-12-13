@@ -1,27 +1,27 @@
-import { CreateAccount } from "@/components/ui/actions";
+import { AccountLink } from "@/components/ui/actions";
 import { Reveal } from "./reveal";
 import styles from "./workflow.module.css";
 
 const steps = [
   {
     title: "Upload",
-    description: "Upload footage of your training, whether you're shadowboxing, working the heavy bag, hitting pads or sparring.",
+    description: "Save a training clip to your private workspace. Add the date, martial art and type of training.",
   },
   {
-    title: "Analyze",
-    description: "Computer vision tracks your movement throughout the footage, allowing Dojo IQ to examine positioning, timing and mechanics.",
+    title: "Organize",
+    description: "Group footage in folders and add tags to find specific drills or techniques.",
   },
   {
-    title: "Understand",
-    description: "Review your performance through visual overlays, movement breakdowns and personalized observations.",
+    title: "Review",
+    description: "Play back a clip and write down what worked, what felt off and what to try next.",
   },
   {
-    title: "Improve",
-    description: "Apply your feedback during training and compare future sessions to measure your development.",
+    title: "Track",
+    description: "Use your timeline to revisit past sessions and see how often you train.",
   },
 ];
 
-export function Workflow() {
+export function Workflow({ signedIn }: { signedIn: boolean }) {
   return (
     <section
       id="how-it-works"
@@ -31,10 +31,10 @@ export function Workflow() {
     >
       <Reveal>
         <h2 id="workflow-title" className="section-title">
-          From footage to feedback<span className="text-brand-red">.</span>
+          Your training history<span className="text-brand-red">.</span>
         </h2>
         <p className="mt-5 leading-relaxed text-secondary lg:text-lg">
-          Here’s how you’ll review a training session once Dojo IQ launches.
+          Start with a single clip and build a record of your practice.
         </p>
       </Reveal>
       <ol className={styles.steps} role="list">
@@ -51,7 +51,7 @@ export function Workflow() {
         ))}
       </ol>
       <div>
-        <CreateAccount />
+        <AccountLink signedIn={signedIn} />
       </div>
     </section>
   );

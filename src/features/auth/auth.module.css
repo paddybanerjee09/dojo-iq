@@ -37,6 +37,8 @@
 
 .identity, .panel {
   display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   text-align: center;
 }
@@ -69,6 +71,49 @@
   font-size: clamp(2.75rem, 4vw, 3.5rem);
 }
 
+.form {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+  text-align: left;
+  font-weight: 550;
+  font-size: 0.875rem;
+}
+
+.field :is(input, select, textarea) {
+  min-width: 0;
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--color-muted);
+  padding: 0.625rem 0.75rem;
+  color: var(--color-primary);
+  background: var(--color-canvas);
+  font-size: 1rem;
+  font-weight: 400;
+  border-radius: var(--radius-field);
+  transition: border-color var(--duration-hover);
+}
+
+.field :is(input, select, textarea):hover {
+  border-color: var(--color-primary);
+}
+
+.submit {
+  width: 100%;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  cursor: progress;
+  background: var(--color-hover);
+}
+
 .provider {
   width: 100%;
   min-height: 52px;
@@ -95,29 +140,13 @@
 }
 
 .provider:disabled {
-  cursor: not-allowed;
-}
-
-.provider[aria-busy="true"] {
   cursor: progress;
-}
-
-.spinner {
-  width: 18px;
-  height: 18px;
-  border: 2px solid currentColor;
-  border-top-color: transparent;
-  border-radius: 50%;
-  animation: spin 800ms linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(1turn); }
+  opacity: 0.75;
 }
 
 @media (width < 56rem) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto auto 1fr;
     padding-inline: var(--spacing-gutter);
   }

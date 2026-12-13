@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Arrow, CreateAccount } from "@/components/ui/actions";
+import { AccountLink, Arrow } from "@/components/ui/actions";
 import { Wordmark } from "@/components/ui/brand";
 import styles from "./hero.module.css";
 
@@ -32,7 +32,7 @@ function Trajectory({ side }: { side: "left" | "right" }) {
   );
 }
 
-export function Hero() {
+export function Hero({ signedIn }: { signedIn: boolean }) {
   return (
     <section
       id="home"
@@ -59,12 +59,11 @@ export function Hero() {
         </h1>
         <p className={`enter ${styles.tagline}`}>Understand every movement.</p>
         <p className={`enter ${styles.description}`}>
-          Dojo IQ uses computer vision and biomechanical analysis to turn your
-          training footage into measurable insights. Examine your technique,
-          understand your performance and track your development as a martial artist.
+          Keep your training videos in a private workspace. Review your technique,
+          add notes and follow your progress from one session to the next.
         </p>
         <div className={`enter ${styles.actions}`}>
-          <CreateAccount />
+          <AccountLink signedIn={signedIn} />
           <a href="#how-it-works" className={`action ${styles.secondary}`}>
             How It Works
             <Arrow className="rotate-90" />

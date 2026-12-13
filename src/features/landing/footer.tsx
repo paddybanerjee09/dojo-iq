@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Brand } from "@/components/ui/brand";
 import { sections } from "./sections";
 
-export function Footer() {
+export function Footer({ signedIn }: { signedIn: boolean }) {
   return (
     <footer className="border-t border-border bg-surface">
       <div className="frame flex min-h-28 flex-col items-start justify-between gap-5 py-8 lg:flex-row lg:items-center">
@@ -17,8 +17,8 @@ export function Footer() {
             ))}
           </div>
           <div className="footer-links">
-            <Link href="/login">Log In</Link>
-            <Link href="/signup">Create Account</Link>
+            <Link href="/app">Athlete Workspace</Link>
+            {!signedIn && <Link href="/signup">Create Account</Link>}
           </div>
         </nav>
         <small className="text-sm text-secondary">

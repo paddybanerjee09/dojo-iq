@@ -3,8 +3,10 @@ import { Footer } from "@/features/landing/footer";
 import { Hero } from "@/features/landing/hero";
 import { Navigation } from "@/features/landing/navigation";
 import { Workflow } from "@/features/landing/workflow";
+import { getUser } from "@/lib/supabase/user";
 
-export default function Home() {
+export default async function Home() {
+  const signedIn = Boolean(await getUser());
   return (
     <>
       <a
@@ -13,13 +15,13 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <Navigation />
+      <Navigation signedIn={signedIn} />
       <main>
-        <Hero />
+        <Hero signedIn={signedIn} />
         <About />
-        <Workflow />
+        <Workflow signedIn={signedIn} />
       </main>
-      <Footer />
+      <Footer signedIn={signedIn} />
     </>
   );
 }

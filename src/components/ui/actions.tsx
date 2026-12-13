@@ -17,10 +17,10 @@ export function Arrow({ className }: { className?: string }) {
   );
 }
 
-export function CreateAccount() {
+export function AccountLink({ signedIn }: { signedIn: boolean }) {
   return (
-    <Link href="/signup" className="action action-primary">
-      Create Account
+    <Link href={signedIn ? "/app" : "/signup"} className="action action-primary">
+      {signedIn ? "Open Workspace" : "Create Account"}
       <Arrow />
     </Link>
   );

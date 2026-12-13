@@ -95,7 +95,7 @@
   min-height: 2.75rem;
 }
 
-.links a, .account a:first-child {
+.links a, .account a:first-child:not(:only-child) {
   transition: color var(--duration-hover), opacity var(--duration-hover);
 }
 
@@ -103,11 +103,11 @@
   color: var(--color-primary);
 }
 
-.account a:first-child:hover {
+.account a:first-child:not(:only-child):hover {
   color: var(--color-secondary);
 }
 
-.links a:active, .account a:first-child:active {
+.links a:active, .account a:first-child:not(:only-child):active {
   opacity: 0.72;
 }
 
