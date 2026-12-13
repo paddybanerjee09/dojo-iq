@@ -9,6 +9,7 @@ import {
 import { ancestors, folderPath, type UserPreferences } from "../model";
 import { useWorkspace } from "../provider";
 import { count, Inspector, ManagementDialog, type Action } from "./dialogs";
+import { UploadButton } from "./upload-button";
 import { Items } from "./items";
 import {
   browse, columns, durations, emptyFilters, isFolder,
@@ -139,7 +140,7 @@ export function Directory() {
       onDragLeave(event: DragEvent) {
         if (!event.currentTarget.contains(event.relatedTarget as Node)) setTarget(undefined);
       },
-      onDrop(event: DragEvent) {
+      async onDrop(event: DragEvent) {
         event.preventDefault();
         if (!dragging) return;
         endDrag();
@@ -147,7 +148,7 @@ export function Directory() {
           const duplicate = Array.isArray(dragging)
             ? dragging.every((video) => video.folderId === id) : dragging.parentId === id;
           if (duplicate) return notify("Already in this folder");
-          update(move(data, dragging, id), `Moved to ${folderPath(data.folders, id)}`, true);
+          if (!await update(move(data, dragging, id), `Moved to ${folderPath(data.folders, id)}`, true)) return;
           setSelected([]);
         } catch (reason) {
           notify((reason as Error).message);
@@ -160,9 +161,12 @@ export function Directory() {
     <div className={styles.directory} onDragEnd={endDrag}>
       <div className={styles.top}>
         <h1 className="ws-title">{currentName}</h1>
-        <button className="ws-btn ws-primary" onClick={() => setAction({ type: "new", parent })}>
-          <FolderPlus size={19} /> New Folder
-        </button>
+        <div className={styles.actions}>
+          <button className="ws-btn" onClick={() => setAction({ type: "new", parent })}>
+            <FolderPlus size={19} /> New Folder
+          </button>
+          <UploadButton parent={parent} onUploaded={clearSearch} />
+        </div>
       </div>
       {path.length > 0 && (
         <nav className={styles.pathbar} aria-label="Breadcrumb">
@@ -235,8 +239,8 @@ export function Directory() {
           <div className={styles.empty}>
             <h2 className="ws-heading">{result.global ? "No matches" : isEmpty ? "No training videos" : "This folder is empty"}</h2>
             <p className="ws-muted">{result.global ? "Try a different search or clear the filters."
-              : isEmpty ? "Create a folder to organize future training sessions."
-                : "Move videos here from another folder or create a subfolder."}</p>
+              : isEmpty ? "Upload a training video or create a folder to get started."
+                : "Upload a video here or move one from another folder."}</p>
           </div>
         )}
       </div>

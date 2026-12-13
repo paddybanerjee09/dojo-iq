@@ -53,11 +53,11 @@ function RenameForm({ item, close }: { item: Item; close: () => void }) {
   return (
     <form className={styles.rename} onKeyDown={(event) => {
       if (event.key === "Escape") close();
-    }} onSubmit={(event) => {
+    }} onSubmit={async (event) => {
       event.preventDefault();
       const name = String(new FormData(event.currentTarget).get("name")).trim();
       try {
-        if (name !== item.name) update(rename(data, item, name), `Renamed to “${name}”`, true);
+        if (name !== item.name && !await update(rename(data, item, name), `Renamed to “${name}”`, true)) return;
         close();
       } catch (reason) {
         setError((reason as Error).message);

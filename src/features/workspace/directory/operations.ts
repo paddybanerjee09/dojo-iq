@@ -70,16 +70,14 @@ export function remove({ videos, folders }: Library, selection: Selection) {
   };
 }
 
-export function editVideo({ videos }: Library, id: string, input: Metadata, today: string) {
+export function validateDetails(input: Metadata, today: string, existingDate?: string): Metadata {
   const { trainingDate, trainingTime } = input;
   const name = validatedName(input.name);
   const martialArt = input.martialArt.trim();
   const trainingType = input.trainingType.trim();
   // A timezone change can put an existing civil date ahead of local today.
-  const original = videos.find((video) => video.id === id);
-  if (!original) throw new Error("This video no longer exists.");
   if (!validDate(trainingDate) || trainingDate < "1900-01-01" ||
-    (trainingDate > today && trainingDate !== original.trainingDate)) {
+    (trainingDate > today && trainingDate !== existingDate)) {
     throw new Error("Enter a training date from January 1, 1900 through today.");
   }
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(trainingTime)) {
@@ -87,8 +85,12 @@ export function editVideo({ videos }: Library, id: string, input: Metadata, toda
   }
   if (!martialArt || !trainingType) throw new Error("Enter both a martial art and training type.");
   const tags = [...new Set(input.tags.map((tag) => tag.trim()).filter(Boolean))];
-  // Whitelist editable fields so submission data and measurements never come from the form.
-  return { videos: videos.map((v) => v.id === id ? {
-    ...v, name, trainingDate, trainingTime, martialArt, trainingType, tags, notes: input.notes.trim(),
-  } : v) };
+  return { name, trainingDate, trainingTime, martialArt, trainingType, tags, notes: input.notes.trim() };
+}
+
+export function editVideo({ videos }: Library, id: string, input: Metadata, today: string) {
+  const original = videos.find((video) => video.id === id);
+  if (!original) throw new Error("This video no longer exists.");
+  const fields = validateDetails(input, today, original.trainingDate);
+  return { videos: videos.map((v) => v.id === id ? { ...v, ...fields } : v) };
 }

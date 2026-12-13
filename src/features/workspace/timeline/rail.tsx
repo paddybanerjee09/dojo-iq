@@ -31,7 +31,7 @@ export function Rail({ selection }: { selection: Selection }) {
   const [center, setCenter] = useState(activeIndex);
 
   // Render just the visible stretch plus a buffer. A backdated video can
-  // otherwise turn a single year of sample data into thousands of buttons.
+  // otherwise turn a single year of activity into thousands of buttons.
   const start = Math.max(center - 48, 0);
   const end = Math.min(center + 48, count - 1);
   const indices = Array.from({ length: end - start + 1 }, (_, i) => start + i);

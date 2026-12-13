@@ -41,8 +41,6 @@ export interface VideoRecord {
   notes: string;
   tags: string[];
   folderId: string | null;
-  readonly thumbnail: string | null;
-  readonly analysis: "unavailable";
 }
 
 export interface Folder {

@@ -67,7 +67,7 @@ export function folder(row: FolderRow): Folder {
   return { id: row.id, name: row.name, parentId: row.parent_id };
 }
 
-export function videoFields(video: Omit<VideoRecord, "id" | "submittedAt" | "duration" | "thumbnail" | "analysis">) {
+export function videoFields(video: Omit<VideoRecord, "id" | "submittedAt" | "duration">) {
   return {
     name: video.name, training_date: video.trainingDate, training_time: video.trainingTime,
     martial_art: video.martialArt, training_type: video.trainingType,
@@ -82,6 +82,5 @@ export function video(row: VideoRow): VideoRecord {
     id: row.id, name: row.name, trainingDate: row.training_date, trainingTime: row.training_time.slice(0, 5),
     submittedAt: new Date(row.submitted_at).toISOString(), duration: row.duration, martialArt: row.martial_art,
     trainingType: row.training_type, notes: row.notes, tags: row.tags, folderId: row.folder_id,
-    thumbnail: null, analysis: "unavailable",
   };
 }

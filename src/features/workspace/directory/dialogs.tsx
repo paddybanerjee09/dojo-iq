@@ -5,8 +5,9 @@ import { Dialog } from "../dialog";
 import { duration, formatDate, formatTime, localDate, localTime } from "../dates";
 import { folderPath, type Folder, type VideoRecord } from "../model";
 import { useWorkspace } from "../provider";
+import { Player } from "./player";
 import { contents, type Parent } from "./library";
-import { createFolder, editVideo, move, remove, type Selection } from "./operations";
+import { createFolder, editVideo, move, remove, type Metadata, type Selection } from "./operations";
 import styles from "./directory.module.css";
 
 export type Action = { type: "new"; parent: Parent }
@@ -28,7 +29,7 @@ export function ManagementDialog({ action, close, done }: {
   close: () => void;
   done: () => void;
 }) {
-  const { data, update } = useWorkspace();
+  const { data, update, saving, error: saveError } = useWorkspace();
   const [error, setError] = useState("");
   const selection = action.type === "new" ? null : action.selection;
   const folder = Array.isArray(selection) ? null : selection;
@@ -43,19 +44,20 @@ export function ManagementDialog({ action, close, done }: {
   const unavailable = action.type === "move" && !places.length;
   const title = { new: "New Folder", move: "Move to folder", delete: "Confirm deletion" }[action.type];
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError("");
     const form = new FormData(event.currentTarget);
     try {
       if (action.type === "new") {
         const name = String(form.get("name")).trim();
         const patch = createFolder(data, { id: crypto.randomUUID(), parentId: action.parent, name });
-        update(patch, `Created “${name}”`, true);
+        if (!await update(patch, `Created “${name}”`)) return;
       } else if (action.type === "move") {
         const target = String(form.get("destination")) || null;
-        update(move(data, action.selection, target), `Moved to ${folderPath(data.folders, target)}`, true);
+        if (!await update(move(data, action.selection, target), `Moved to ${folderPath(data.folders, target)}`, true)) return;
       } else {
-        update(remove(data, action.selection), `Deleted ${source}`, true);
+        if (!await update(remove(data, action.selection), `Deleted ${source}`)) return;
       }
       done();
     } catch (reason) {
@@ -86,7 +88,7 @@ export function ManagementDialog({ action, close, done }: {
           </>
         ) : (
           <>
-            <p>Delete <strong>{source}</strong>?</p>
+            <p>Permanently delete <strong>{source}</strong>? This can’t be undone.</p>
             <p className="ws-muted">
               {children && (children.ids.size > 1 || children.videos.length > 0)
                 ? `This also deletes ${count(children.ids.size - 1, "subfolder")} and ${count(children.videos.length, "video")}. `
@@ -95,10 +97,10 @@ export function ManagementDialog({ action, close, done }: {
             </p>
           </>
         )}
-        {error && <p role="alert" className={styles.error}>{error}</p>}
+        {(error || saveError) && <p role="alert" className={styles.error}>{error || saveError}</p>}
         <div className={styles.actions}>
           <button type="button" className="ws-btn" onClick={close}>Cancel</button>
-          <button className="ws-btn ws-primary" disabled={unavailable}>
+          <button className="ws-btn ws-primary" disabled={saving || unavailable}>
             {{ new: "Create Folder", move: "Move", delete: "Delete" }[action.type]}
           </button>
         </div>
@@ -116,32 +118,12 @@ export function Thumbnail({ video }: { video: VideoRecord }) {
   );
 }
 
-function VideoEditor({ video, cancel, saved }: { video: VideoRecord; cancel: () => void; saved: () => void }) {
-  const { data, update, today } = useWorkspace();
-  const [error, setError] = useState("");
-
-  function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const value = (field: string) => String(form.get(field));
-    try {
-      const edited = editVideo(data, video.id, {
-        name: value("name"), trainingDate: value("trainingDate"), trainingTime: value("trainingTime"),
-        martialArt: value("martialArt"), trainingType: value("trainingType"),
-        tags: value("tags").split(","), notes: value("notes"),
-      }, today);
-      const patch = move({ ...data, ...edited }, [video], value("folder") || null);
-      update(patch, "Video details saved", true);
-      saved();
-    } catch (reason) {
-      setError((reason as Error).message);
-    }
-  }
-
+export function VideoFields({ video }: { video: Metadata & { folderId: Parent } }) {
+  const { data, today } = useWorkspace();
   return (
-    <form className={styles.form} onSubmit={save} autoComplete="off">
+    <>
       <label>Video name
-        <input className="ws-field" name="name" defaultValue={video.name} maxLength={100} required autoFocus />
+        <input className="ws-field" name="name" defaultValue={video.name} maxLength={100} required />
       </label>
       <div className={styles.fields}>
         <label>Training date
@@ -170,12 +152,45 @@ function VideoEditor({ video, cancel, saved }: { video: VideoRecord; cancel: () 
         <input className="ws-field" name="tags" maxLength={500} defaultValue={video.tags.join(", ")} placeholder="Separate with commas" />
       </label>
       <label>Notes
-        <textarea className="ws-field" name="notes" maxLength={2000} rows={4} defaultValue={video.notes} />
+        <textarea className="ws-field" name="notes" maxLength={2000} rows={3} defaultValue={video.notes} />
       </label>
-      {error && <p role="alert" className={styles.error}>{error}</p>}
+    </>
+  );
+}
+
+export function readDetails(form: FormData) {
+  const value = (field: string) => String(form.get(field));
+  return {
+    name: value("name"), trainingDate: value("trainingDate"), trainingTime: value("trainingTime"),
+    martialArt: value("martialArt"), trainingType: value("trainingType"),
+    tags: value("tags").split(","), notes: value("notes"),
+  };
+}
+
+function VideoEditor({ video, cancel, saved }: { video: VideoRecord; cancel: () => void; saved: () => void }) {
+  const { data, update, today, saving, error: saveError } = useWorkspace();
+  const [error, setError] = useState("");
+
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    const form = new FormData(event.currentTarget);
+    try {
+      const edited = editVideo(data, video.id, readDetails(form), today);
+      const patch = move({ ...data, ...edited }, [video], String(form.get("folder")) || null);
+      if (await update(patch, "Video details saved", true)) saved();
+    } catch (reason) {
+      setError((reason as Error).message);
+    }
+  }
+
+  return (
+    <form className={styles.form} onSubmit={save} autoComplete="off">
+      <VideoFields video={video} />
+      {(error || saveError) && <p role="alert" className={styles.error}>{error || saveError}</p>}
       <div className={styles.actions}>
         <button type="button" className="ws-btn" onClick={cancel}>Cancel</button>
-        <button className="ws-btn ws-primary">Save changes</button>
+        <button className="ws-btn ws-primary" disabled={saving}>Save changes</button>
       </div>
     </form>
   );
@@ -197,7 +212,7 @@ export function Inspector({ video, close, locate }: {
           saved={() => { setEditing(false); setSaved(true); }} />
       ) : (
         <div className={`${styles.info} ws-enter`}>
-          <Thumbnail video={video} />
+          <Player video={video} />
           <h3 className="ws-heading">{video.name}</h3>
           <div className={styles.actions}>
             <button className="ws-btn" onClick={() => { setEditing(true); setSaved(false); }}>

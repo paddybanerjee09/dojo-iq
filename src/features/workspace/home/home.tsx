@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, ArrowUpRight, Clapperboard, Clock3, Pencil, ScanLine, Video } from "lucide-react";
+import { Activity, ArrowUpRight, Clapperboard, Clock3, Pencil, Video } from "lucide-react";
+import { UploadButton } from "../directory/upload-button";
 import { Avatar } from "../avatar";
 import { duration, formatDate, groupVideos, localDate, streaks, yearStart } from "../dates";
 import { folderPath, type VideoRecord } from "../model";
@@ -63,10 +64,8 @@ export function Home() {
           </dl>
         </div>
         <div className={styles.action}>
-          <button disabled className="action" aria-describedby="analysis-availability">
-            <ScanLine size={21} />Analyze Video
-          </button>
-          <span id="analysis-availability">Video analysis isn’t available yet.</span>
+          <UploadButton parent={null} />
+          <span>Only you can view your footage.</span>
         </div>
       </section>
       <section className={styles.activity} aria-labelledby="activity">

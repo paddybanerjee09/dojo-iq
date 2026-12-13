@@ -14,7 +14,7 @@ const month = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC"
 
 type Metric = "count" | "seconds" | "average";
 const metricNames = {
-  count: "Analysis frequency", seconds: "Total footage duration", average: "Average video duration",
+  count: "Video frequency", seconds: "Total footage duration", average: "Average video duration",
 };
 
 function tickLabel(day: string, monthly: boolean, preferences: UserPreferences) {
@@ -146,7 +146,7 @@ export function Analytics() {
       </dl>
       <div className={styles.charts}>
         <section>
-          <header><h3>Analysis frequency</h3></header>
+          <header><h3>Video frequency</h3></header>
           <Plot key={range} buckets={stats.buckets} interval={stats.interval} metric="count" />
         </section>
         <section>

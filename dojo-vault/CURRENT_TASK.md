@@ -41,4 +41,8 @@ First sign-in and profile validation passed scoped checks. Headless Chrome reach
 
 All 32 tests passed, including the upload compensating cleanup tests. Verified hosted email signup and confirmation are enabled and guest REST requests are denied using the system trust store. Dashboard redirect settings are unavailable through the connector. Edge automation was not approved.
 
-Finish upload, deletion and sign-out checks. Phone review caught inherited button sizing in the upload form, and a browser-generated WebM had no duration header. Scope the selector and handle these recordings, then repeat browser checks. Revert isolated dev setup, run production smoke tests and reconcile documentation.
+Corrected upload button styling and verified the phone dialog. A browser-generated WebM with indeterminate duration was rejected. Added a seek fallback and verified a valid two-second WebM through private upload, playback, Home totals, persisted folder deletion and sign-out against the loopback fixture. Removed the isolated Next build configuration. Hosted Auth settings and requests with the app's Node TLS configuration also verified.
+
+The production build, type checks, ESLint and 32 tests passed. The initial smoke test expected the same HTTP response for document and Flight requests. Inspection showed Next adds a cache key and embeds the login redirect in the Flight stream. Both formats passed explicit login redirect checks in the revised production test. Hosted email delivery and authenticated object transfers remain untested.
+
+Promote the verified behavior to the project guides and reset task memory.
