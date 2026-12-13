@@ -12,6 +12,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "node --experimental-strip-types --test \"src/features/workspace/**/*.test.mjs\"",
+    "test:production": "node --test tests/production.test.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

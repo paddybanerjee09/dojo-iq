@@ -1,6 +1,6 @@
 # Current Task
 
-Status: In Progress
+Status: Verification
 Last Updated: 2026-12-13
 
 ## Objective
@@ -20,16 +20,16 @@ Build Phase 2, a development-only athlete workspace for reviewing synthetic trai
 4. Verify synchronization, motion, accessibility and responsive layouts. Run repository checks, inspect renders and update permanent documentation. Review and commit each milestone separately.
 
 ## Current Decisions
-- Planned server layout check and isolated development storage adapter behind a typed provider. Defer any real access until server authorization, RLS and private storage are in place. Keep public screens unchanged.
+- The server layout and proxy deny access outside development. Keep the isolated storage adapter behind a typed provider. Defer real access until server authorization, RLS and private storage are in place.
 - Keep ISO calendar dates distinct from instants. Group submissions by configured timezone and carry the date basis in Timeline URLs to avoid losing backdated entries. Derive paths, counts, durations and streaks on demand.
 - Extend the project guide for an athlete scanning sessions after practice. Keep the sticky frame, dark surfaces, Barlow Condensed figures and Inter controls. Lead Home with a horizontal identity and streak, then the disabled red action and green submission matrix. Use a blue reference marker and structural cues to distinguish selections, with shared short transitions, native dialogs and reduced-motion overrides. No extra theme or animation runtime.
 - Consulted Impeccable and UI/UX Pro Max. The attached brief fixes layout and scope. Use the project guide, product overview and this file for all design context.
 
 ## Completed Work
-Development gate, shared header, route shells and common controls. Added lucide-react for consistent line icons. Native dialogs will provide keyboard focus management. Node's built-in test runner reads the TypeScript domain directly.
+All five routes are connected. Added lucide-react for consistent icons, native dialogs for focus management, and Node's built-in test runner for the TypeScript domain. The preview keeps only fictional metadata and allows local export and reset.
 
 ## Verification Status
-Targeted navigation lint passed. Initial repository typecheck saw unresolved imports in work in progress for sibling screens. Repeat after provider integration.
+Typecheck and lint passed after resolving shared imports and removing an incompatible rail memoization. All 17 unit tests passed. Chrome verified edits across Home, Timeline and Directory, changed settings after reload and empty/reset controls. No page overflow at 320, 390, 820, 1280 or 1680 pixels with OS reduced motion. Visual review found wrapped axis values, an incomplete SVG stroke and offscreen dates after resizing. Replace stroke-length animation with a clip reveal, preserve the active position across resize and clarify mobile rows.
 
 ## Next Action
-Settings, empty preview and reset verified in Chrome. Run the combined workflow, reduced-motion and keyboard checks, refine layouts, and verify all routes against a production server.
+Production build and smoke test passed. All five routes returned 404 on both HTML and RSC requests. Chrome completed the full profile-to-Directory workflow including reload, reset and mobile editing. Check keyboard, drag-and-drop and refined renders before finishing documentation.
