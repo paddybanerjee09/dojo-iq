@@ -1,3 +1,4 @@
+import { About } from "@/features/landing/about";
 import { Hero } from "@/features/landing/hero";
 import { Navigation } from "@/features/landing/navigation";
 
@@ -13,6 +14,7 @@ export default function Home() {
       <Navigation />
       <main>
         <Hero />
+        <About />
       </main>
     </>
   );

@@ -1,0 +1,28 @@
+.columns {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (width >= 56rem) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+}
+
+.columns [data-overlay] {
+  transition: opacity var(--duration-panel);
+}
+
+.columns figure:has(input:not(:checked)) [data-overlay] {
+  opacity: 0;
+}
+
+.columns[data-entered] [data-trace] {
+  stroke-dasharray: 1;
+  animation: connect 850ms var(--ease-enter) backwards;
+}
+
+@keyframes connect {
+  from { stroke-dashoffset: 1; }
+}

@@ -29,6 +29,8 @@ Build the public introduction and unavailable sign-in and registration interface
 - Use native fragments with a sticky offset and an accessible mobile disclosure. Keep the content server rendered and maintain editable copy in feature files. Label planned behavior as such while retaining the requested copy.
 - Use the Next HTTPS CLI locally and enforce TLS at the production edge with HSTS on secure production responses. Exclude public auth screens from session maintenance even on a configured installation.
 
+- Show capabilities as four ruled descriptions beside the stance illustration. Let visitors toggle the joint overlay with a labeled native checkbox so the role of the pose landmarks is clear without suggesting real analysis.
+
 ## Completed Work
 
 Read project guidance, architecture, product, feature, design and source. The branch was clean and memory idle. There is no automated test script.
@@ -40,9 +42,11 @@ Read project guidance, architecture, product, feature, design and source. The br
 
 ## Next Action
 
-Add About and one-time reveals. The custom SVG uses neutral illustration shades to distinguish body planes, blue pose lines and white joints on a dark field. Keep the demonstration labeled and free of measurements. Then verify fragments with both sections present.
+Connect numbered steps with a line that draws in reading order, horizontal on wide layouts and vertical on small ones. Include planned status, account action, and footer. Check all fragment positions.
 
 ## Verification Status
+
+About is implemented. Chrome landed at the 80px sticky offset, selected About and confirmed that Space toggles the illustrative joint layer. Reviewed mobile and desktop screenshots. No console errors or external requests.
 
 Navigation and hero are implemented. TypeScript and ESLint passed. Chrome captured all six hero widths with no overflow, external requests or browser errors. Escape closed the menu and returned focus. Balanced the description after inspection.
 

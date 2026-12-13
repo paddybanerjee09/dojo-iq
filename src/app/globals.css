@@ -112,7 +112,21 @@
     transform: scale(0.98);
   }
 
-  .enter {
+  .section-space {
+    padding-block: clamp(4rem, 7vw, 7.5rem);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.94;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .enter, [data-entered] {
     animation: enter 480ms var(--ease-enter) var(--delay, 0s) backwards;
   }
 }
