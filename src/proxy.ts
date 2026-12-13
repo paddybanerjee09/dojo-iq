@@ -5,6 +5,22 @@ import { getSupabaseConfig, isSupabaseConfigured } from "@/lib/supabase/config";
 export async function proxy(request: NextRequest) {
   if (!isSupabaseConfigured()) return NextResponse.next();
 
+  // Browsers can upgrade Supabase's fallback URL to HTTPS before it reaches
+  // our local HTTP redirect. Keep the verifier cookie on the same origin.
+  if (process.env.NODE_ENV === "development" && request.method === "GET" &&
+    request.nextUrl.pathname === "/" && request.nextUrl.hostname === "localhost") {
+    const code = request.nextUrl.searchParams.get("code");
+    if (code) {
+      const callback = request.nextUrl.clone();
+      callback.pathname = "/auth/callback";
+      callback.search = "";
+      callback.searchParams.set("code", code);
+      return NextResponse.redirect(callback, {
+        headers: { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
+      });
+    }
+  }
+
   const { url, key } = getSupabaseConfig();
   const response = new NextResponse();
 
