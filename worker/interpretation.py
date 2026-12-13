@@ -142,7 +142,7 @@ def grounded(reading, data, ids, refs):
     return result
 
 
-def request_reading(folder, state, images, client):
+def request_reading(folder, state, images, client, stop):
     report = state["report"]
     data, ids, refs = minimize(report)
     text = json.dumps(data, separators=(",", ":"))
@@ -152,6 +152,7 @@ def request_reading(folder, state, images, client):
     if images:
         candidates = [e for e in report["events"] if e["id"] in ids.values() and e["actor"] == "you"][:4]
         for e in candidates:
+            check(folder, stop)
             crop = cropped_image(folder, state, e)
             if crop:
                 alias = next(k for k, v in ids.items() if v == e["id"])
@@ -160,6 +161,7 @@ def request_reading(folder, state, images, client):
                                  "image_url": "data:image/jpeg;base64,"+crop}])
                 if len(content) >= 5:
                     break
+    check(folder, stop)
     response = client.responses.parse(
         model=os.getenv("OPENAI_ANALYSIS_MODEL") or "gpt-4.1-mini", store=False,
         max_output_tokens=900, instructions=PROMPT,
@@ -180,7 +182,7 @@ def run(folder, stop, payload):
             message = "OPENAI_API_KEY is missing. Configure it on the worker and restart."
         else:
             with OpenAI(timeout=25, max_retries=0) as client:
-                result = request_reading(folder, state, payload["images"], client)
+                result = request_reading(folder, state, payload["images"], client, stop)
     except RateLimitError:
         message = "OpenAI rate limit reached. Try again later."
     except (TimeoutError, APITimeoutError):

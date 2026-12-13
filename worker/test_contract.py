@@ -38,3 +38,23 @@ def test_interruption_recovery_and_isolation(tmp_path, monkeypatch):
     assert not (path / "work-tracks").exists()
     with pytest.raises(HTTPException):
         sessions.load(sessions.directory(uuid4(), video))
+
+
+def test_queued_cancellation_does_not_wait_for_another_owner(tmp_path):
+    from threading import Event
+
+    first, queued = tmp_path / "first", tmp_path / "queued"
+    entered, resume = Event(), Event()
+    for path in (first, queued):
+        path.mkdir()
+        sessions.save(path, {"stage":"queued","ai":"off"})
+    sessions.enqueue(first, lambda *_: (entered.set(), resume.wait(5)))
+    try:
+        assert entered.wait(2)
+        sessions.enqueue(queued, lambda *_: pytest.fail("Cancelled queue entry ran"))
+        sessions.stop_work(queued)
+        assert sessions.load(queued)["stage"] == "cancelled"
+        assert first in sessions.ACTIVE and queued not in sessions.ACTIVE
+    finally:
+        resume.set()
+        sessions.stop_work(first)

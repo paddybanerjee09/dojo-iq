@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "analysis:dev": "node scripts/analysis-dev.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

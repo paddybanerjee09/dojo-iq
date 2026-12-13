@@ -31,6 +31,8 @@ Ship the authenticated, local four-mode video analysis journey from Home through
 - No OpenAI key detected. Test the integration without private data and keep local reporting independent.
 
 ## Verification Status
+- The corrected dual launcher reached DirectML and Next HTTPS. The first browser mark used a box from a different timestamp. The tracker signalled loss. Selecting at the reviewed 0.90 s anchor produced the expected straight at 0.60 s. Chrome exercised frame stepping, correction, refresh and Directory and Timeline links with the real worker and isolated Supabase protocol double.
+- All 57 Python checks passed including the licensed service flow. Addressed cancellation before external transmission and while queued, recovery from a lost start response, and owner-verified local cleanup for remote deletes. Measured all four licensed reference intervals on the integrated pipeline.
 - Vision tests cover camera quality, VFR rotation, crossing, cut recovery, cancellation and CPU fallback. A synthetic 180 s 1080p clip converted to a 31.85 MB 720p proxy with intact duration and end seek. Full-length inference remains unmeasured.
 - Event and mock SDK checks passed for the four modes and revision-aware interpretation. Keep previously supported coarse events provisional when dense resampling reveals an overlapping loss. Replayed source-rate sparring gaps exposed the need for this guard.
 - 37 Node tests and TypeScript passed. React lint flagged writes through an incoming player ref. Moved ownership inside Replay and exposed playback through an imperative handle. The launcher also blocked on a Windows standard-stream lock during NumPy import. Load the runtime before watching a dedicated copy of the control pipe.

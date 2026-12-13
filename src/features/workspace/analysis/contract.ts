@@ -19,6 +19,7 @@ const vector = z.tuple([z.number(), z.number()]);
 const track = z.object({
   box, points: z.array(z.tuple([z.number(), z.number(), z.number()])).max(160),
   usable: z.boolean(), flags: z.array(z.string()), visible: unit, flow: vector, trackId: z.string(),
+  regionFlow: z.record(z.string(), vector).optional(),
 });
 export const frame = z.object({
   time: seconds, tracks: z.partialRecord(role, track), flags: z.array(z.string()), camera: vector,
@@ -77,7 +78,7 @@ export const job = z.object({
 });
 export const submitBody = z.strictObject({
   config, details: z.strictObject({
-    name: z.string().trim().min(1).max(100), trainingDate: z.iso.date(), folderId: z.uuid().nullable(),
+    name: z.string().trim().min(1).max(100), trainingDate: z.iso.date(), trainingTime: z.string(), folderId: z.uuid().nullable(),
   }),
 });
 export const reprocess = z.strictObject({ revision: z.int().positive(), config });

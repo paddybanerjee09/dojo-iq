@@ -22,10 +22,14 @@ test("signed-out users cannot enter the workspace or onboarding, including RSC a
     const html = await response.text();
     if (page === "/") assert.match(html, /href="\/app"/);
   }
+  for (const method of ["POST", "GET", "DELETE"]) {
+    const denied = await fetch(origin + "/api/analysis/prepare", { method });
+    assert.equal(denied.status, 404, method);
+  }
   const failedCallback = await fetch(origin + "/auth/callback?next=https://example.org", { redirect: "manual" });
   assert.equal(failedCallback.status, 307);
   assert.equal(new URL(failedCallback.headers.get("location"), origin).pathname, "/login");
-  for (const page of ["/app", "/app/directory", "/app/settings", "/app/timeline", "/app/profile", "/onboarding"]) {
+  for (const page of ["/app", "/app/directory", "/app/settings", "/app/timeline", "/app/profile", "/app/analysis", "/onboarding"]) {
     for (const headers of [{}, { RSC: "1" }]) {
       // Flight requests carry Next's cache key and encode the redirect in
       // the stream. Plain document requests use an HTTP Location header.

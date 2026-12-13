@@ -102,8 +102,6 @@ def enqueue(folder, fn):
         if folder in ACTIVE:
             raise HTTPException(409, "This session is busy.")
         stop, done = Event(), Event()
-        ACTIVE[folder] = stop, done
-
         def run():
             try:
                 check(folder, stop)
@@ -129,7 +127,8 @@ def enqueue(folder, fn):
                     finally:
                         del ACTIVE[folder]
                         done.set()
-        POOL.submit(run)
+        # LOCK keeps run's completion from racing registration.
+        ACTIVE[folder] = stop, done, POOL.submit(run)
 
 
 def stop_work(folder):
@@ -137,6 +136,12 @@ def stop_work(folder):
         active = ACTIVE.get(folder)
         if active:
             active[0].set()
+            if active[2].cancel():
+                state = load(folder)
+                update(folder, stage="cancelled", message="Processing stopped.",
+                       ai="off" if state["ai"] == "pending" else state["ai"])
+                del ACTIVE[folder]
+                active[1].set()
     if active and not active[1].wait(45):
         raise HTTPException(409, "Stopping work. Wait a moment and retry.")
 

@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   distDir: process.env.DOJO_HTTPS_PREVIEW === "1" ? ".next-https" : ".next",
   devIndicators: false,
   // Do not print one-time authorization codes in the development request log.
-  logging: { incomingRequests: { ignore: [/^\/auth\/callback(?:\?|$)/, /^\/\?.*\bcode=/] } },
+  logging: { incomingRequests: { ignore: [/^\/auth\/callback(?:\?|$)/, /^\/\?.*\bcode=/, /^\/(?:app|api)\/analysis/] } },
   async headers() {
     if (process.env.NODE_ENV !== "production") return [];
 
