@@ -110,21 +110,6 @@ label.row,
   gap: 1rem;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: end;
-  gap: 0.75rem;
-}
-
-.actions > button {
-  white-space: nowrap;
-}
-
-p + .actions {
-  margin-top: var(--ws-gap);
-}
-
 @media (width < 56rem) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -150,9 +135,5 @@ p + .actions {
 
   .row select {
     width: 100%;
-  }
-
-  .row .actions > button {
-    flex: 1 1 auto;
   }
 }

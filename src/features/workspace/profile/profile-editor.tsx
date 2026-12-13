@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Avatar } from "../avatar";
 import { Dialog } from "../dialog";
 import { useWorkspace } from "../provider";
+import { experienceLevels, parseProfileFields } from "./fields";
 import styles from "./profile.module.css";
 
 const pictures = [
@@ -11,7 +12,7 @@ const pictures = [
 ];
 
 export function ProfileEditor({ onClose }: { onClose: () => void }) {
-  const { data: { profile }, update, profileDraft, setProfileDraft } = useWorkspace();
+  const { data: { profile }, update, profileDraft, setProfileDraft, saving, error: saveError } = useWorkspace();
   const initial = {
     ...profile,
     additionalArts: profile.additionalArts.join(", "),
@@ -19,6 +20,7 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
   };
   const draft = profileDraft ?? initial;
   const [discard, setDiscard] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
 
@@ -38,6 +40,7 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
   }
 
   function cancel() {
+    if (saving) return;
     if (dirty) setDiscard(true);
     else finish();
   }
@@ -46,55 +49,45 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
     return {
       className: "ws-field",
       name: key,
+      disabled: saving,
       value: draft[key] ?? "",
       "aria-invalid": Boolean(errors[key]),
       "aria-describedby": errors[key] ? `error-${key}` : undefined,
       onChange: (event: FormEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         setProfileDraft({ ...draft, [key]: event.currentTarget.value });
+        setFailed(false);
         if (errors[key]) setErrors({ ...errors, [key]: "" });
       },
     };
   }
 
-  function save(event: FormEvent<HTMLFormElement>) {
+  async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const invalid: Record<string, string> = {};
-    const displayName = draft.displayName.trim();
-    const username = draft.username.trim().replace(/^@/, "");
-    const martialArt = draft.martialArt.trim();
-    const years = draft.years === "" ? null : Number(draft.years);
+    const { fields, errors: invalid } = parseProfileFields(draft);
     const arts = draft.additionalArts.split(",").map((art) => art.trim()).filter(Boolean);
-    const seen = new Set([martialArt.toLowerCase()]);
+    const seen = new Set([fields.martialArt.toLowerCase()]);
     const additionalArts = arts.filter((art) => {
       if (seen.has(art.toLowerCase())) return false;
       seen.add(art.toLowerCase());
       return true;
     });
-    if (!displayName) invalid.displayName = "Enter a display name.";
-    if (!/^[a-z\d_]{2,30}$/i.test(username)) {
-      invalid.username = "Use 2–30 letters, numbers or underscores.";
-    }
-    if (years !== null && (!/^\d+$/.test(draft.years) || years > 100)) {
-      invalid.years = "Enter a whole number from 0 to 100 or leave this blank.";
-    }
     const first = Object.keys(invalid)[0];
     if (first) {
       setErrors(invalid);
       event.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    update({
+    const saved = await update({
       profile: {
         ...profile,
-        displayName, username, years, martialArt, additionalArts,
+        ...fields,
+        additionalArts,
         avatar: draft.avatar,
-        experience: draft.experience,
         bio: draft.bio.trim(),
-        gym: draft.gym.trim(),
-        stance: draft.stance.trim(),
       },
     }, "Profile saved");
-    finish();
+    if (saved) finish();
+    else setFailed(true);
   }
 
   function error(key: string) {
@@ -104,8 +97,8 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title="Edit Profile" sheet onClose={cancel}>
       <form className={styles.form} onSubmit={save} autoComplete="off" noValidate>
-        <p className="ws-muted">Use fictional details in this local preview. Only display name and username are required.</p>
-        <fieldset className={styles.pictures}>
+        <p className="ws-muted">Only display name and username are required.</p>
+        <fieldset disabled={saving} className={styles.pictures}>
           <legend>Profile picture</legend>
           {pictures.map(({ label, avatar }) => (
             <button type="button" key={label} title={label} aria-label={label}
@@ -132,6 +125,7 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
         <label className={styles.full}>
           Primary martial art
           <input {...field("martialArt")} maxLength={60} />
+          {error("martialArt")}
         </label>
         <label className={styles.full}>
           Additional martial arts
@@ -141,9 +135,9 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
           Experience level
           <select {...field("experience")}>
             <option value="">Not set</option>
-            {Array.from(new Set(["Beginner", "Intermediate", "Advanced", "Professional", profile.experience]))
-              .filter(Boolean).map((level) => <option key={level}>{level}</option>)}
+            {experienceLevels.map((level) => <option key={level}>{level}</option>)}
           </select>
+          {error("experience")}
         </label>
         <label>
           Years of experience
@@ -153,14 +147,17 @@ export function ProfileEditor({ onClose }: { onClose: () => void }) {
         <label>
           Gym or club
           <input {...field("gym")} maxLength={80} />
+          {error("gym")}
         </label>
         <label>
           Preferred stance
           <input {...field("stance")} maxLength={50} />
+          {error("stance")}
         </label>
+        {failed && saveError && <p className={styles.error} role="alert">{saveError}</p>}
         <div className={styles.actions}>
-          <button type="button" className="ws-btn" onClick={cancel}>Cancel</button>
-          <button type="submit" className="ws-btn ws-primary">Save changes</button>
+          <button type="button" className="ws-btn" disabled={saving} onClick={cancel}>Cancel</button>
+          <button type="submit" className="ws-btn ws-primary" disabled={saving}>{saving ? "Saving…" : "Save changes"}</button>
         </div>
       </form>
       {discard && (

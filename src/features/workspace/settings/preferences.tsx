@@ -11,14 +11,14 @@ function Choice<Key extends Exclude<keyof UserPreferences, "reducedMotion">>({
   hint?: string;
   options: [UserPreferences[Key], string][];
 }) {
-  const { data: { preferences }, update } = useWorkspace();
+  const { data: { preferences }, update, saving } = useWorkspace();
   return (
     <div className={styles.row}>
       <div>
         <label htmlFor={name}>{label}</label>
         {hint && <p id={`${name}-hint`} className="ws-muted">{hint}</p>}
       </div>
-      <select id={name} className="ws-field" value={preferences[name]}
+      <select id={name} className="ws-field" value={preferences[name]} disabled={saving}
         aria-describedby={hint ? `${name}-hint` : undefined}
         onChange={(event) => {
           const [value] = options[event.target.selectedIndex];
@@ -31,7 +31,7 @@ function Choice<Key extends Exclude<keyof UserPreferences, "reducedMotion">>({
 }
 
 export function Appearance() {
-  const { data: { preferences }, today, update } = useWorkspace();
+  const { data: { preferences }, today, update, saving } = useWorkspace();
   return (
     <>
       <Choice name="density" label="Application density"
@@ -44,7 +44,7 @@ export function Appearance() {
           <span className="ws-muted block mt-1" id="motion-hint">Your device’s reduced motion setting also applies.</span>
         </span>
         <input id="reducedMotion" type="checkbox" aria-labelledby="motion-label" aria-describedby="motion-hint"
-          checked={preferences.reducedMotion}
+          checked={preferences.reducedMotion} disabled={saving}
           onChange={(event) => update({
             preferences: { ...preferences, reducedMotion: event.target.checked },
           }, "Preferences saved")} />
@@ -81,12 +81,9 @@ export function Training() {
 
   return (
     <>
-      <p className="ws-muted">Directory suggests your training defaults first when you edit video details.</p>
-      <Choice name="martialArt" label="Default martial art" options={arts} />
-      <Choice name="trainingType" label="Default training type" options={types} />
-      <Choice name="measurement" label="Measurement system"
-        hint="Saved for future measurements."
-        options={[["metric", "Metric"], ["imperial", "Imperial"]]} />
+      <p className="ws-muted">Choose the details to fill in when you upload a video.</p>
+      <Choice name="martialArt" label="Default martial art" options={[["", "No default"], ...arts]} />
+      <Choice name="trainingType" label="Default training type" options={[["", "No default"], ...types]} />
       <Choice name="timezone" label="Timezone"
         hint="Sets today, submission dates and streaks. Training dates stay as logged."
         options={zones} />

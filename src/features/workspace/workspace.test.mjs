@@ -1,11 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { addDays, formatDate, formatTime, groupVideos, localDate, localTime, startOfWeek, streaks, validDate, yearStart } from "./dates.ts";
-import { previewStore } from "./preview.ts";
-import { sampleWorkspace } from "./sample.ts";
-import { folderPath } from "./model.ts";
-
-const now = new Date("2026-12-13T06:00:00Z");
+import { athlete, video, videoFields } from "./records.ts";
 
 test("a streak survives yesterday, ignores duplicates and resets after a missed day", () => {
   const days = ["2026-12-10", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-13"];
@@ -39,39 +35,28 @@ test("submission grouping honors midnight and daylight saving in the selected ti
   assert.equal(groupVideos(records, "submission", "UTC").size, 1);
 });
 
-test("sample is repeatable with stable IDs, nested folders and no future uploads", () => {
-  const data = sampleWorkspace(now);
-  assert.deepEqual(data, sampleWorkspace(now));
-  assert.ok(data.videos.length >= 100 && data.videos.length <= 150);
-  assert.equal(new Set(data.videos.map((item) => item.id)).size, data.videos.length);
-  assert.ok(data.videos.every((v) => Date.parse(v.submittedAt) <= now.valueOf()));
-  assert.equal(folderPath(data.folders, "kicks"), "/Muay Thai/Heavy Bag/Kick combinations");
-  assert.equal(streaks(groupVideos(data.videos, "submission", data.preferences.timezone).keys(), "2026-12-13").current, 5);
+test("database timestamps and civil training times stay distinct and immutable on edits", () => {
+  const record = video({
+    id: "one", submitted_at: "2026-12-13T00:00:00+00:00", training_date: "2026-12-11",
+    training_time: "08:14:00", duration: 7, tags: [], folder_id: null, name: "Practice",
+    martial_art: "Karate", training_type: "Drills", notes: "",
+  });
+  assert.equal(record.trainingTime, "08:14");
+  assert.equal(record.submittedAt, "2026-12-13T00:00:00.000Z");
+  assert.equal(groupVideos([record], "submission", "America/Toronto").has("2026-12-12"), true);
+  assert.equal(groupVideos([record], "training", "America/Toronto").has("2026-12-11"), true);
+  assert.deepEqual(Object.keys(videoFields(record)).sort(),
+    ["folder_id", "martial_art", "name", "notes", "tags", "training_date", "training_time", "training_type"]);
 });
 
-test("persistence preserves edits, empty states and immutable submission grouping across reloads", () => {
-  const memory = new Map();
-  const store = previewStore(() => ({
-    getItem: (key) => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, value),
-  }));
-  const data = store.load(now);
-  data.profile.displayName = "Test athlete";
-  data.videos[0].trainingDate = "2026-01-01";
-  data.videos[0].folderId = "pads";
-  data.preferences.dateFormat = "iso";
-  store.save(data);
-  const reloaded = store.load(new Date("2027-01-01"));
-  assert.deepEqual(reloaded, data);
-  assert.equal(groupVideos([reloaded.videos[0]], "training", "UTC").has("2026-01-01"), true);
-  assert.equal(groupVideos([reloaded.videos[0]], "submission", "UTC").has("2026-12-12"), true);
-  store.save({ ...data, videos: [], folders: [] });
-  assert.deepEqual(store.load(now).videos, []);
-});
-
-test("unavailable storage and corrupted records fail explicitly", () => {
-  assert.throws(() => previewStore(() => { throw new Error("blocked"); }).load(now), /blocked/);
-  const data = sampleWorkspace(now);
-  data.folders[0].parentId = "kicks";
-  const store = previewStore(() => ({ getItem: () => JSON.stringify(data) }));
-  assert.throws(() => store.load(now), /hierarchy/);
+test("older or malformed private preferences fall back to usable values", () => {
+  const { profile, preferences } = athlete({
+    created_at: "2026-12-13T00:00:00Z", martial_art: "Karate",
+    preferences: { timezone: "Missing", reducedMotion: true, timelineRange: "bad" },
+  });
+  assert.equal(profile.memberSince, "2026-12-13");
+  assert.equal(preferences.timezone, "UTC");
+  assert.equal(preferences.martialArt, "Karate");
+  assert.equal(preferences.reducedMotion, true);
+  assert.equal(preferences.timelineRange, "30d");
 });

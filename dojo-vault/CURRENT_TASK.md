@@ -39,4 +39,6 @@ Email signup, login, code exchange, local sign-out, session refresh and landing 
 ## Next Action
 First sign-in and profile validation passed scoped checks. Headless Chrome reached the empty athlete home, Directory and signed-in landing CTAs with a temporary local Auth and Storage fixture. The initial browser attempt hit an existing dev server lock. The fixture now uses an isolated build path temporarily.
 
-Finish upload, deletion and sign-out checks. Confirm hosted Auth availability after a failed public endpoint request. Revert isolated dev setup, run production smoke tests and reconcile documentation.
+All 32 tests passed, including the upload compensating cleanup tests. Verified hosted email signup and confirmation are enabled and guest REST requests are denied using the system trust store. Dashboard redirect settings are unavailable through the connector. Edge automation was not approved.
+
+Finish upload, deletion and sign-out checks. Phone review caught inherited button sizing in the upload form, and a browser-generated WebM had no duration header. Scope the selector and handle these recordings, then repeat browser checks. Revert isolated dev setup, run production smoke tests and reconcile documentation.

@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { once } from "node:events";
 import test from "node:test";
 
-test("production denies the workspace regardless of the preview URL or request type", async (t) => {
+test("signed-out users cannot enter the workspace or onboarding, including RSC and legacy preview URLs", async (t) => {
   process.env.NODE_ENV = "production";
   const { default: next } = await import("next");
   const app = next({ dev: false, hostname: "127.0.0.1" });
@@ -21,11 +21,13 @@ test("production denies the workspace regardless of the preview URL or request t
     assert.equal(response.status, 200, page);
     await response.text();
   }
-  for (const page of ["/app", "/app/directory", "/app/settings", "/app/timeline", "/app/profile"]) {
+  for (const page of ["/app", "/app/directory", "/app/settings", "/app/timeline", "/app/profile", "/onboarding"]) {
     for (const headers of [{}, { RSC: "1" }]) {
-      const response = await fetch(origin + page + "?preview=1&section=development", { headers });
-      assert.equal(response.status, 404, page);
-      assert.doesNotMatch(await response.text(), /Reset sample data|Exit preview|preview-athlete/);
+      const response = await fetch(origin + page + "?preview=1&section=development", { headers, redirect: "manual" });
+      const body = await response.text();
+      assert.equal(response.status, 307, page);
+      assert.equal(new URL(response.headers.get("location"), origin).pathname, "/login");
+      assert.doesNotMatch(body, /Reset sample data|Exit preview|preview-athlete|Training log streak|Open my workspace/);
     }
   }
 });

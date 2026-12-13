@@ -2,28 +2,37 @@
 
 import { Check, Info, Undo2, X } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { localDate } from "./dates";
 import type { UserProfile, WorkspaceData } from "./model";
-import { previewStore } from "./preview";
-import { sampleWorkspace } from "./sample";
+import { createClient } from "@/lib/supabase/client";
+import { persist, SaveError } from "./persist";
+import { uploadRecording, type Recording } from "./upload";
+
+export type WorkspaceProps = {
+  initial: WorkspaceData;
+  now: string;
+  account: { email: string; provider: string };
+};
 
 type ProfileDraft = Omit<UserProfile, "years" | "additionalArts"> & { years: string; additionalArts: string };
 
 type Workspace = {
+  account: WorkspaceProps["account"];
+  saving: boolean;
+  error: string;
   data: WorkspaceData;
   timeline: string;
   profileDraft?: ProfileDraft;
   setProfileDraft: (draft?: ProfileDraft) => void;
   today: string;
   reducedMotion: boolean;
-  update: (patch: Partial<WorkspaceData>, message?: string, undo?: boolean) => void;
+  update: (patch: Partial<WorkspaceData>, message?: string, undo?: boolean) => Promise<boolean>;
   notify: (message: string) => void;
-  reset: (empty: boolean) => void;
+  upload: (file: File, details: Recording) => Promise<boolean>;
 };
 
 const Context = createContext<Workspace | null>(null);
-const store = previewStore(() => window.localStorage);
 const motion = "(prefers-reduced-motion: reduce)";
 
 export function useWorkspace() {
@@ -38,72 +47,89 @@ function subscribe(listener: () => void) {
   return () => media.removeEventListener("change", listener);
 }
 
-export function WorkspaceProvider({ children }: { children: ReactNode }) {
-  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
-  if (process.env.NODE_ENV !== "development" || !mounted) return null;
-  return <Preview>{children}</Preview>;
-}
-
-function Preview({ children }: { children: ReactNode }) {
+export function WorkspaceProvider({ children, initial, account, now: loadedAt }: WorkspaceProps & { children: ReactNode }) {
   const path = usePathname();
   const query = useSearchParams().toString();
   const [timeline, setTimeline] = useState("/app/timeline");
   const [profileDraft, setProfileDraft] = useState<ProfileDraft>();
   const href = path + (query ? "?" + query : "");
   if (path === "/app/timeline" && timeline !== href) setTimeline(href);
-  const [now, setNow] = useState(() => new Date());
-  const [snapshot, setSnapshot] = useState(() => {
-    try {
-      return { data: store.load(now), error: "" };
-    } catch {
-      return { data: sampleWorkspace(now), error: "Couldn’t read this preview. Showing fresh samples. Reset to replace the saved copy." };
-    }
-  });
-  const { data, error } = snapshot;
-  const [notice, setNotice] = useState<{ message: string; undo?: WorkspaceData; info?: boolean }>();
-  const systemReduced = useSyncExternalStore(subscribe, () => matchMedia(motion).matches);
+  const [now, setNow] = useState(() => new Date(loadedAt));
+  const [data, setData] = useState(initial);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const pending = useRef(false);
+  const [notice, setNotice] = useState<{ message: string; undo?: Partial<WorkspaceData>; info?: boolean }>();
+  const systemReduced = useSyncExternalStore(subscribe, () => matchMedia(motion).matches, () => false);
   const reducedMotion = systemReduced || data.preferences.reducedMotion;
   const today = localDate(now.toISOString(), data.preferences.timezone);
 
   useEffect(() => {
+    const { auth } = createClient();
     const refresh = () => setNow(new Date());
-    const timer = window.setInterval(refresh, 60000);
-    document.addEventListener("visibilitychange", refresh);
-    return () => {
-      clearInterval(timer);
-      document.removeEventListener("visibilitychange", refresh);
+    const verify = () => {
+      if (document.visibilityState !== "visible") return;
+      refresh();
+      void auth.getUser().then(({ data: { user }, error }) => {
+        if ((!error && user?.id !== initial.profile.id) || error?.name === "AuthSessionMissingError") {
+          window.location.replace("/app");
+        }
+      });
     };
-  }, []);
+    const { data: { subscription } } = auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || (session && session.user.id !== initial.profile.id)) {
+        window.location.replace("/app");
+      }
+    });
+    const timer = window.setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", verify);
+    return () => {
+      subscription.unsubscribe();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", verify);
+    };
+  }, [initial.profile.id]);
   useEffect(() => {
     if (!notice || notice.undo) return;
     const timer = setTimeout(() => setNotice(undefined), 4000);
     return () => clearTimeout(timer);
   }, [notice]);
 
-  function save(next: WorkspaceData, message?: string, undo?: boolean, replace = false) {
-    let warning = error;
-    if (!error || replace) {
-      try {
-        store.save(next);
-        warning = "";
-      } catch {
-        warning = "Changes are in memory only. Allow local storage or free space, then retry.";
-      }
+  async function save(write: () => Promise<Partial<WorkspaceData>>, message?: string, undo?: boolean) {
+    if (pending.current) return false;
+    pending.current = true;
+    setSaving(true);
+    setError("");
+    setNotice(undefined);
+    try {
+      const patch = await write();
+      setData({ ...data, ...patch });
+      const previous = undo ? {
+        ...patch.folders && { folders: data.folders },
+        ...patch.videos && { videos: data.videos },
+      } : undefined;
+      if (message) setNotice({ message, undo: previous });
+      return true;
+    } catch (cause) {
+      setError(cause instanceof SaveError ? cause.message : "Couldn’t save. Check your connection and try again.");
+      return false;
+    } finally {
+      pending.current = false;
+      setSaving(false);
     }
-    setSnapshot({ data: next, error: warning });
-    setNotice(message ? { message: warning ? "Updated for this visit" : message, undo: undo ? data : undefined } : undefined);
   }
 
   const value: Workspace = {
-    data, reducedMotion, today, timeline, profileDraft, setProfileDraft,
-    update: (patch, message, undo) => save({ ...data, ...patch }, message, undo),
+    data, account, saving, error, reducedMotion, today, timeline, profileDraft, setProfileDraft,
+    update: (patch, message, undo) => save(async () => {
+      await persist(createClient(), data, patch);
+      return patch;
+    }, message, undo),
     notify: (message) => setNotice({ message, info: true }),
-    reset: (empty) => {
-      if (!empty) setProfileDraft(undefined);
-      setTimeline("/app/timeline");
-      save(empty ? { ...data, folders: [], videos: [] } : sampleWorkspace(new Date()),
-        empty ? "Training history cleared" : "Sample data restored", false, true);
-    },
+    upload: (file, details) => save(async () => {
+      const record = await uploadRecording(createClient(), data.profile.id, file, details);
+      return { videos: [record, ...data.videos] };
+    }, "Video uploaded"),
   };
 
   return (
@@ -111,15 +137,13 @@ function Preview({ children }: { children: ReactNode }) {
       <div className="workspace" data-density={data.preferences.density} data-reduce={reducedMotion}>
         {error && <div role="alert" className="ws-warning">
           {error}
-          <button className="ws-btn" onClick={() => save(data, "Preview saved", false, true)}>
-            {error.startsWith("Changes") ? "Retry" : "Replace saved copy"}
-          </button>
+          <button className="ws-btn" onClick={() => setError("")}>Dismiss</button>
         </div>}
         {children}
         {notice && <div role="status" className="ws-toast ws-enter">
           {notice.info || error ? <Info size={18} className="ws-muted" /> : <Check size={18} />}
           {notice.message}
-          {notice.undo && <button className="ws-btn" onClick={() => save(notice.undo!, "Change undone")}>
+          {notice.undo && <button className="ws-btn" onClick={() => value.update(notice.undo!, "Change undone")}>
             <Undo2 size={16} />Undo
           </button>}
           <button className="ws-icon" aria-label="Dismiss notification" onClick={() => setNotice(undefined)}>

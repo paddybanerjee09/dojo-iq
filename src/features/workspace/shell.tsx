@@ -6,9 +6,10 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, LogOut, Menu, Settings, UserRound, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Wordmark } from "@/components/ui/brand";
+import { signOut } from "@/features/auth/actions";
 import styles from "@/features/landing/navigation.module.css";
 import { Avatar } from "./avatar";
-import { useWorkspace, WorkspaceProvider } from "./provider";
+import { useWorkspace, WorkspaceProvider, type WorkspaceProps } from "./provider";
 
 const pages = ["/app", "/app/timeline", "/app/directory"];
 
@@ -63,7 +64,6 @@ function Header() {
             <Image src="/assets/logo.webp" alt="" width={66} height={44} />
             <Wordmark />
           </Link>
-          <span className="ws-preview">Dev preview</span>
         </div>
         <button ref={toggle} className="ws-icon ws-toggle" aria-label="Navigation" aria-expanded={menu === "nav"}
           aria-controls="ws-pages" onClick={() => setMenu(menu === "nav" ? null : "nav")}>
@@ -91,7 +91,7 @@ function Header() {
                 <strong>{profile.displayName}</strong>
                 <Link href="/app/profile"><UserRound size={17} />View Profile</Link>
                 <Link href="/app/settings"><Settings size={17} />Settings</Link>
-                <Link href="/"><LogOut size={17} />Exit preview</Link>
+                <form action={signOut}><button><LogOut size={17} />Sign out</button></form>
               </div>
             )}
           </div>
@@ -101,10 +101,10 @@ function Header() {
   );
 }
 
-export function WorkspaceShell({ children }: { children: ReactNode }) {
+export function WorkspaceShell({ children, ...props }: WorkspaceProps & { children: ReactNode }) {
   const path = usePathname();
   return (
-    <WorkspaceProvider>
+    <WorkspaceProvider {...props}>
       <a className="ws-skip" href="#workspace">Skip to content</a>
       <Header />
       <main key={path} id="workspace" className="frame ws-enter" tabIndex={-1}>
