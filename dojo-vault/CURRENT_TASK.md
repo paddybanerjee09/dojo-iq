@@ -31,6 +31,9 @@ Ship the authenticated, local four-mode video analysis journey from Home through
 - No OpenAI key detected. Test the integration without private data and keep local reporting independent.
 
 ## Verification Status
+- Vision tests cover camera quality, VFR rotation, crossing, cut recovery, cancellation and CPU fallback. A synthetic 180 s 1080p clip converted to a 31.85 MB 720p proxy with intact duration and end seek. Full-length inference remains unmeasured.
+- Event and mock SDK checks passed for the four modes and revision-aware interpretation. Keep previously supported coarse events provisional when dense resampling reveals an overlapping loss. Replayed source-rate sparring gaps exposed the need for this guard.
+- 37 Node tests and TypeScript passed. React lint flagged writes through an incoming player ref. Moved ownership inside Replay and exposed playback through an imperative handle. The launcher also blocked on a Windows standard-stream lock during NumPy import. Load the runtime before watching a dedicated copy of the control pipe.
 - Shared mode, duplicate identity, restart recovery and isolation tests passed. Private service replay, malformed input, cross-owner denial, correction, cancellation, retry and cleanup passed with the licensed bag clip.
 - Verified the pinned ONNX weights and GPU plus CPU runs. The 1080p shadow fixture had four candidates and 60/60 usable samples over two seconds. A manually checked two-second bag segment yielded one likely contact at the reviewed 0.60 s timestamp. The partner samples have obscured tracks, uncertain kicks and one missed punch. These examples informed the rules.
 - Wizard checks with isolated client calls passed on keyboard and touch. The first integrated launcher health check timed out under concurrent tests and the browser could not connect. Extended cold-start allowance. Full checks and live worker browser flow pending.
