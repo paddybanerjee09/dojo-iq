@@ -33,4 +33,6 @@ The initial Supabase authorization issue was resolved after the user created Doj
 All nine isolated PostgreSQL checks passed after fixing a test fixture. Inspected the empty Dojo IQ project, applied the migration and matched its local version to hosted history. Verified RLS on all four tables and checked the private bucket and grants. Configured the ignored local environment with only public values.
 
 ## Next Action
-Address advisor warnings about client execution grants on the default RLS event trigger without changing the trigger. Complete UI integration and verification.
+The hosted isolation test used a rolled-back transaction with two temporary users. It verified allowed owner reads and denied cross-account reads and updates. The hosted security advisor flagged execution grants on the built-in RLS event trigger. Restricted those grants to internal use while retaining the trigger. A fresh security scan returned no findings. The performance advisor reports the new folder index as unused on the empty project.
+
+Complete browser and production verification of the account, onboarding and upload paths. A second dev server could not share the default build lock, so the loopback fixture uses an isolated build path temporarily.
