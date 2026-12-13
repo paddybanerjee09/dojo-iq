@@ -1,0 +1,158 @@
+.layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  align-items: start;
+  gap: calc(2 * var(--ws-gap));
+  margin-top: var(--ws-gap);
+  padding-top: var(--ws-gap);
+  border-top: var(--ws-line);
+}
+
+.nav {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.nav a {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: var(--color-secondary);
+  min-height: 3rem;
+  padding-inline: 0.875rem;
+  font-weight: 550;
+}
+
+.nav a:hover {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.nav a[aria-current] {
+  background: var(--color-elevated);
+  color: var(--color-primary);
+}
+
+.nav a[aria-current] svg:last-child {
+  margin-left: auto;
+}
+
+.mobile {
+  display: none;
+}
+
+.section {
+  container-type: inline-size;
+  padding-top: 0.5rem;
+  min-width: 0;
+}
+
+.section > p {
+  margin-top: 0.75rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ws-gap);
+  padding-block: var(--ws-pad);
+  border-bottom: var(--ws-line);
+}
+
+.section > h2 + .row,
+.section > p + .row {
+  border-top: var(--ws-line);
+  margin-top: var(--ws-gap);
+}
+
+.row :is(h3, label, strong) {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.row p {
+  max-width: 52ch;
+  margin-top: 0.25rem;
+}
+
+.row select {
+  width: min(17rem, 100%);
+  flex-shrink: 0;
+  text-overflow: ellipsis;
+}
+
+.row input[type="checkbox"] {
+  margin: 0.625rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  accent-color: var(--color-brand-blue);
+  cursor: pointer;
+}
+
+.row label {
+  display: inline-block;
+}
+
+label.row,
+.row label {
+  cursor: pointer;
+}
+
+.row > :is(a, button, span):last-child {
+  flex-shrink: 0;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 0.75rem;
+}
+
+.actions > button {
+  white-space: nowrap;
+}
+
+p + .actions {
+  margin-top: var(--ws-gap);
+}
+
+@media (width < 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ws-gap);
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .mobile {
+    display: block;
+    width: 100%;
+  }
+}
+
+@container (width < 38rem) {
+  .row:not(:has(input[type="checkbox"])) {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .row select {
+    width: 100%;
+  }
+
+  .row .actions > button {
+    flex: 1 1 auto;
+  }
+}
