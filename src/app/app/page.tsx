@@ -1,5 +1,7 @@
+import { Home } from "@/features/workspace/home/home";
+
 export const metadata = { title: "Home" };
 
 export default function HomePage() {
-  return <h1 className="ws-title">Home</h1>;
+  return <Home />;
 }

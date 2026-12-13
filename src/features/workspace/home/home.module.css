@@ -1,0 +1,95 @@
+.home { display: grid; gap: calc(var(--ws-gap) * 1.6); grid-template-columns: minmax(0, 1fr); }
+.athlete {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "identity edit streak" "stats stats stats";
+  background: var(--color-surface);
+  border: var(--ws-line);
+}
+.identity { grid-area: identity; display: flex; align-items: center; gap: var(--ws-gap); padding: calc(1.25 * var(--ws-gap)); }
+.identity h1 { font-size: 3.5rem; }
+.identity p { margin-top: .25rem; }
+.identity .sports { margin-top: .75rem; font-weight: 600; }
+.sports span { color: var(--color-secondary); font-weight: 450; }
+.sports span:not(:first-child), .sports:not(:empty) span { margin-left: .75rem; padding-left: .75rem; border-left: 1px solid #575757; }
+.edit { grid-area: edit; margin-inline: var(--ws-pad) calc(2 * var(--ws-gap)); }
+.streak {
+  grid-area: streak;
+  padding-inline: clamp(2rem, 5vw, 6rem);
+  border-left: var(--ws-line);
+}
+.streak div { color: var(--color-secondary); display: flex; align-items: center; gap: .5rem; font-weight: 550; }
+.streak svg { color: var(--color-success); }
+.streak p { font: italic 800 5rem/1 var(--font-display); }
+.streak span { font: 800 1.75rem var(--font-display); text-transform: uppercase; }
+.stats { grid-area: stats; display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--ws-line); padding-block: var(--ws-pad); }
+.stats > div { padding-inline: calc(1.25 * var(--ws-gap)); }
+.stats > div + div { border-left: var(--ws-line); }
+.stats dt { font-size: .8125rem; color: var(--color-secondary); }
+.stats dd { margin-top: .25rem; font: 800 1.75rem/1.1 var(--font-display); }
+.action { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; font-size: .8125rem; color: var(--color-secondary); }
+.action button { background: var(--color-brand-red); color: white; gap: .625rem; padding-inline: 2rem; }
+.action button:hover { background: color-mix(in srgb, var(--color-brand-red) 92%, black); }
+.row, .row a, .summary, .recent span:not(:nth-child(3)) { display: flex; align-items: center; }
+.row { justify-content: space-between; gap: .75rem; padding-bottom: .625rem; border-bottom: var(--ws-line); }
+.row a { gap: .375rem; min-height: 44px; font-weight: 550; }
+.row a:hover { color: var(--ws-blue); }
+.summary { flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1rem 0; color: var(--color-secondary); }
+.summary b { color: var(--color-primary); }
+.recent {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+  grid-template-columns: auto 1.15fr 1fr 6rem 7rem auto;
+  min-height: 3.625rem;
+  border-bottom: var(--ws-line);
+  padding: .625rem .75rem;
+  color: var(--color-secondary);
+}
+.recent span, .recent strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.recent strong { font-weight: 550; color: var(--color-primary); }
+.recent span { gap: .375rem; font-size: .8125rem; }
+.recent:hover { background: var(--color-surface); }
+@media (width < 64rem) {
+  .identity { gap: 1rem; }
+  .identity h1 { font-size: 2.5rem; }
+  .identity > span { width: 72px !important; height: 72px !important; font-size: 2rem !important; }
+  .edit { margin-inline: 0 var(--ws-gap); }
+  .streak { padding-inline: var(--ws-gap); }
+  .streak p { font-size: 4rem; }
+  .stats > div { padding-inline: 1rem; }
+}
+@media (width < 52rem) {
+  .athlete { grid-template-areas: "identity identity" "streak edit" "stats stats"; grid-template-columns: minmax(0, 1fr) auto; }
+  .streak { border-left: none; padding: 0 var(--ws-gap) var(--ws-gap); }
+  .streak p { font-size: 3rem; }
+  .streak span { font-size: 1.5rem; }
+  .edit { margin-bottom: var(--ws-gap); }
+  .stats { grid-template-columns: 1fr 1fr; row-gap: 1.25rem; }
+  .stats > div:nth-child(3) { border: 0; }
+  .stats dd { font-size: 1.5rem; }
+  .recent { grid-template-columns: auto 1fr auto; gap: .625rem; padding-inline: .25rem; }
+  .recent > :is(:nth-child(3), :nth-child(5), :last-child) { display: none; }
+}
+@media (width < 36rem) {
+  .identity { padding: var(--ws-gap); align-items: flex-start; }
+  .identity h1 { font-size: 2rem; }
+  .identity > span { width: 56px !important; height: 56px !important; font-size: 1.5rem !important; }
+  .identity .sports { font-size: .8125rem; }
+  .identity .sports span { display: block; margin: .125rem 0 0; border: none; padding: 0; }
+  .streak { padding-right: .25rem; }
+  .streak div { font-size: .75rem; }
+  .streak svg { width: 16px; }
+  .action { flex-direction: column; gap: .375rem; }
+  .action button { width: 100%; }
+  .row h2 { font-size: 1.5rem; }
+  .row a, .summary { font-size: .8125rem; }
+  .row a { flex-shrink: 0; }
+  .summary { gap: .375rem 1rem; }
+}
+@media (width < 23rem) {
+  .streak svg { display: none; }
+  .edit { font-size: .8125rem; padding-inline: .5rem; }
+  .stats dd { font-size: 1.25rem; }
+}

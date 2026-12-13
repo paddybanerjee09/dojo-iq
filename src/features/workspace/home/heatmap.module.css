@@ -1,0 +1,53 @@
+.viewport {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  padding: .375rem 0 .625rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 2rem repeat(var(--weeks), minmax(0, 1fr));
+  gap: 3px;
+  min-width: calc(var(--weeks) * 1.125rem + 2.5rem);
+  padding-right: 3px;
+  color: var(--color-secondary);
+  font-size: .75rem;
+}
+.labels, .week { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1.25rem repeat(7, 1fr); gap: 3px; }
+.week { min-width: 0; }
+.labels { align-items: center; position: sticky; left: 0; z-index: 1; background: var(--color-canvas); }
+.week > span { white-space: nowrap; }
+.viewport[data-visible] .week { animation: reveal var(--duration-panel) var(--ease-enter) backwards; }
+@keyframes reveal { from { opacity: .2; transform: translateY(4px); } }
+.cell, .legend i { aspect-ratio: 1; border-radius: var(--radius-control); display: grid; place-items: center; }
+.grid .cell { width: 100%; min-width: 0; scroll-margin-inline: 3rem; }
+.cell[aria-current] { outline: 1px solid var(--color-primary); outline-offset: 1px; }
+.cell:is(:hover,:focus-visible) { outline: 2px solid white; outline-offset: 0; transform: scale(1.1); z-index: 2; }
+.cell[data-level="0"] { cursor: help; }
+.cell:not([data-level="0"])::after { content: ""; width: 3px; height: 3px; background: var(--color-canvas); }
+.cell[data-level="1"]::after { background: #b1e5c2; }
+.viewport [data-level="0"], .legend [data-level="0"] { background: var(--color-hover); }
+.viewport [data-level="1"], .legend [data-level="1"] { background: #226341; }
+.viewport [data-level="2"], .legend [data-level="2"] { background: #23854c; }
+.viewport [data-level="3"], .legend [data-level="3"] { background: var(--color-success); }
+.viewport [data-level="4"], .legend [data-level="4"] { background: #83e8a4; }
+.caption, .legend { display: flex; align-items: center; gap: .375rem; font-size: .75rem; color: var(--color-secondary); }
+.caption { justify-content: space-between; flex-wrap: wrap; margin-top: .5rem; }
+.legend i { width: .75rem; }
+.hint {
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  background: var(--color-elevated);
+  border: 1px solid #585858;
+  padding: .625rem;
+  width: 15rem;
+  font-size: .8125rem;
+  text-align: center;
+  color: var(--color-secondary);
+}
+.hint strong { display: block; color: var(--color-primary); }
+@media (pointer: coarse) {
+  .grid { min-width: calc(var(--weeks) * 1.875rem + 2.5rem); }
+}
