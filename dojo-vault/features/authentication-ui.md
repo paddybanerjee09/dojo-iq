@@ -7,7 +7,8 @@
 - The [form](../../src/features/auth/auth-form.tsx) accepts an email address and password. Registration requires at least eight characters. [Server actions](../../src/features/auth/actions.ts) call Supabase Auth and redirect to `/app` once a session exists.
 - If registration returns no session, the screen directs the athlete to open the confirmation link in the same browser. The [callback](../../src/app/auth/callback/route.ts) exchanges the PKCE code for a session. Missing or invalid codes return to `/login?error=callback`.
 - [Provider settings](../../src/features/auth/providers.ts) enable Google and Apple independently. Configure each provider in Supabase before enabling its flag. Keep provider secrets there. Use the local [Google mark](../../public/assets/google-g.png) and [Apple button](../../public/assets/continue-apple.png).
-- The callback uses a configured site origin. Development defaults to `https://localhost:3000`. Allow the full `/auth/callback` URL in Supabase. Without a valid origin the app hides OAuth and disables registration. Without a Supabase URL and publishable key, both screens show an availability notice. See [setup](../../README.md#supabase).
+- The callback uses a configured site origin. Development defaults to `https://localhost:3000`. Allow the full `/auth/callback` URL in Supabase. Without a valid origin the app hides OAuth and disables registration. Without a Supabase URL and publishable key, both screens show an availability notice. See [setup](../../README.md#supabase-setup).
+- If Supabase returns to the localhost root, the default development server forwards the code to the HTTPS callback. Keep the signup browser open for the PKCE exchange. Athletes who already confirmed their email can sign in with their password to continue.
 
 ## First sign-in
 
