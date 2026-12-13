@@ -1,0 +1,80 @@
+.workflow {
+  min-height: min(calc(100svh - var(--header-height) - 7rem), 60rem);
+  display: grid;
+  align-content: center;
+  row-gap: clamp(3rem, 5vw, 5rem);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3vw;
+}
+
+.step {
+  --size: clamp(4rem, 6vw, 6rem);
+  position: relative;
+}
+
+.number {
+  display: block;
+  margin-bottom: 1.5rem;
+  font: italic 800 var(--size)/1 var(--font-display);
+  color: var(--color-brand-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps li:not(:last-child) .number::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--size) * 0.56);
+  left: calc(var(--size) * 1.2);
+  right: calc(1.25rem - 3vw);
+  height: 2px;
+  background: var(--color-border);
+  transform-origin: left;
+}
+
+.steps [data-entered] .number::after {
+  animation: connect 420ms var(--ease-enter) var(--delay, 0s) backwards;
+}
+
+@keyframes connect {
+  from { transform: scaleX(0); background-color: var(--color-brand-red); }
+}
+
+@media (width >= 64rem) {
+  .steps li:nth-child(2) { --delay: 100ms; }
+  .steps li:nth-child(3) { --delay: 200ms; }
+  .steps li:nth-child(4) { --delay: 300ms; }
+}
+
+@media (width < 64rem) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .step {
+    --size: 3rem;
+    display: grid;
+    grid-template-columns: var(--size) 1fr;
+    gap: clamp(1rem, 5vw, 3rem);
+  }
+
+  .step h3 {
+    font-size: 2rem;
+  }
+
+  .steps li:not(:last-child) .number::after {
+    inset: calc(var(--size) + 1rem) auto -2rem 1.25rem;
+    width: 2px;
+    height: auto;
+    transform-origin: top;
+    animation-name: down;
+  }
+
+  @keyframes down {
+    from { transform: scaleY(0); background-color: var(--color-brand-red); }
+  }
+}

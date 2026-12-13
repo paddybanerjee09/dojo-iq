@@ -42,9 +42,11 @@ Read project guidance, architecture, product, feature, design and source. The br
 
 ## Next Action
 
-Connect numbered steps with a line that draws in reading order, horizontal on wide layouts and vertical on small ones. Include planned status, account action, and footer. Check all fragment positions.
+Build shared login and signup pages with an illustration on desktop and compact branding on mobile. Use equal white disabled provider controls, official local graphics, and a visible explanation. Keep the provider state separate from layout. Use Google’s type sizing and Apple’s pre-rendered label to preserve their identities.
 
 ## Verification Status
+
+The responsive workflow and footer are implemented. Inspected desktop and narrow screenshots. The hero, header and footer fragments landed at the header offset and selected matching navigation links in Chrome. No network or console issues.
 
 About is implemented. Chrome landed at the 80px sticky offset, selected About and confirmed that Space toggles the illustrative joint layer. Reviewed mobile and desktop screenshots. No console errors or external requests.
 

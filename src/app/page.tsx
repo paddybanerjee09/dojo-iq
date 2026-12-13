@@ -1,6 +1,8 @@
 import { About } from "@/features/landing/about";
+import { Footer } from "@/features/landing/footer";
 import { Hero } from "@/features/landing/hero";
 import { Navigation } from "@/features/landing/navigation";
+import { Workflow } from "@/features/landing/workflow";
 
 export default function Home() {
   return (
@@ -15,7 +17,9 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <Workflow />
       </main>
+      <Footer />
     </>
   );
 }
