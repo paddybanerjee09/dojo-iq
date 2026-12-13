@@ -32,4 +32,4 @@ Development gate, shared header, route shells and common controls. Added lucide-
 Targeted navigation lint passed. Initial repository typecheck saw unresolved imports in work in progress for sibling screens. Repeat after provider integration.
 
 ## Next Action
-Home and Timeline rail are wired. Group by submission on arrival from the heatmap, keep training dates as default. Integrate week and month views.
+Chrome verified a three-video heatmap day, the submission rail and locating a backdated record in Directory. Wired synchronized calendars. Add analytics and verify range controls.

@@ -10,6 +10,7 @@ import { folderPath, type VideoRecord } from "../model";
 import { useWorkspace } from "../provider";
 import { timeFor, type Basis, type Selection } from "./history";
 import { Rail } from "./rail";
+import { Calendars } from "./calendars";
 import styles from "./timeline.module.css";
 
 function locate(video: VideoRecord) {
@@ -120,6 +121,7 @@ export function Timeline() {
         <Rail selection={selection} />
         <DayVideos selection={selection} />
       </section>
+      <Calendars selection={selection} />
       {video && inspecting === video.id && (
         <VideoDetails video={video} close={() => setInspecting(undefined)} />
       )}
