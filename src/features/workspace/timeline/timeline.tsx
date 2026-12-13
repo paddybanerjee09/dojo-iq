@@ -10,6 +10,7 @@ import { folderPath, type VideoRecord } from "../model";
 import { useWorkspace } from "../provider";
 import { timeFor, type Basis, type Selection } from "./history";
 import { Rail } from "./rail";
+import { Analytics } from "./analytics";
 import { Calendars } from "./calendars";
 import styles from "./timeline.module.css";
 
@@ -122,6 +123,7 @@ export function Timeline() {
         <DayVideos selection={selection} />
       </section>
       <Calendars selection={selection} />
+      <Analytics />
       {video && inspecting === video.id && (
         <VideoDetails video={video} close={() => setInspecting(undefined)} />
       )}

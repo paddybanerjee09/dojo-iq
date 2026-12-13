@@ -1,0 +1,180 @@
+.analytics {
+  padding-top: var(--ws-gap);
+}
+
+.analytics header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.analytics header p {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+}
+
+.stats, .charts {
+  display: grid;
+  margin-top: var(--ws-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ws-gap);
+}
+
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-block: var(--ws-pad);
+  border-block: var(--ws-line);
+}
+
+.stats dt {
+  font-size: 0.8125rem;
+  color: var(--color-secondary);
+  margin-bottom: 4px;
+}
+
+.stats dd {
+  font: 800 1.75rem/1.05 var(--font-display);
+}
+
+.charts section {
+  background: var(--color-surface);
+  padding: var(--ws-pad);
+}
+
+.charts h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.chart {
+  container-type: inline-size;
+  font-size: 0.75rem;
+  color: var(--color-secondary);
+}
+
+.plot {
+  position: relative;
+  height: 168px;
+  margin: 24px 16px 28px 32px;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+}
+
+.plot:focus-visible {
+  outline-offset: 6px;
+}
+
+.gridline, .gridline span, .label, .bar, .line, .dot, .guide, .tooltip {
+  position: absolute;
+  pointer-events: none;
+}
+
+.gridline {
+  width: 100%;
+  border-bottom: var(--ws-line);
+}
+
+.gridline span {
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+
+.label {
+  top: calc(100% + 12px);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.bar {
+  max-width: 2rem;
+  translate: -50%;
+  background: var(--ws-blue);
+  transform-origin: bottom;
+  animation: grow var(--duration-panel) var(--ease-enter);
+}
+
+@keyframes grow {
+  from { transform: scaleY(0); }
+}
+
+.line {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--ws-blue);
+}
+
+.line polyline {
+  stroke-dasharray: 1;
+  animation: draw var(--duration-panel) var(--ease-enter);
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--ws-blue);
+}
+
+.plot [data-hover="true"] {
+  background: var(--color-primary);
+}
+
+.guide {
+  inset-block: 0;
+  border-left: 1px dashed var(--color-primary);
+}
+
+.tooltip {
+  top: -20px;
+  width: max-content;
+  max-width: min(12rem, 100%);
+  background: var(--color-elevated);
+  border: 1px solid var(--color-muted);
+  padding: 6px 10px;
+  color: var(--color-primary);
+  border-radius: var(--radius-field);
+  transform: translateX(-50%);
+}
+
+.tooltip strong {
+  display: block;
+}
+
+@container (width < 25rem) {
+  .label[data-secondary="true"] { display: none; }
+}
+
+@media (width < 62rem) {
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 48rem) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 38rem) {
+  .analytics > header [role="group"] {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .analytics > header button {
+    flex: 1;
+    padding: 4px;
+    line-height: 1.2;
+  }
+}
