@@ -1,40 +1,34 @@
 # Implemented architecture
 
-## Public application
+## Application and session boundary
 
-[Next.js App Router](../src/app/) prerenders `/`, `/login`, `/signup` and `/icon.png`. These routes require no session, database or environment variables.
+The [Next.js App Router](../src/app/) renders a public landing page, account routes and the athlete workspace. Tailwind v4, Fontsource and local assets supply the [visual system](../UI_GUIDE.md). The [Next configuration](../next.config.ts) sets production HSTS. The hosting edge must handle TLS and redirect plaintext traffic.
 
-The [layout](../src/app/layout.tsx) supplies metadata and loads [global CSS](../src/app/globals.css). Tailwind v4 runs through PostCSS. Fontsource provides Barlow Condensed and Inter at build time. Next Image serves the local [WebP](../public/assets/logo.webp). See the [UI guide](../UI_GUIDE.md).
+- [Landing](features/landing-page.md) links to signup, login and the workspace. It uses the verified session to choose the primary action.
+- [Supabase clients](../src/lib/supabase/) use a publishable key, browser and request cookies. The [proxy](../src/proxy.ts) refreshes the session with `getClaims()` and forwards refresh cookies and cache headers. The request-scoped `getUser()` helper verifies identity with Auth. No service-role key is required.
+- [Account actions](../src/features/auth/actions.ts) support email and password, optional OAuth and local sign-out. The [callback](../src/app/auth/callback/route.ts) exchanges a PKCE code and redirects to a fixed route. Confirmation and provider redirects use a configured site origin.
+- The [workspace layout](../src/app/app/layout.tsx) redirects unauthenticated requests to login, including when project configuration is absent. A verified user without a profile goes to [onboarding](../src/features/workspace/onboarding/). The create action checks the current identity and inserts that user's profile. A failed load is distinct from an absent row.
+- The application never imports old preview data. Authorization is enforced by the database and Storage even for direct client access.
 
-- The [landing page](features/landing-page.md) composes server-rendered sections and a footer. Client code is confined to section navigation and viewport detection for one-time CSS animations. Native fragments and a checkbox provide the underlying page interactions.
-- The [account screens](features/authentication-ui.md) share a route-group layout. They render on the server with local provider assets and disabled buttons. No provider SDK or Supabase client loads in these screens.
-- [Next configuration](../next.config.ts) sets HSTS for production. The hosting edge must terminate TLS and redirect plaintext traffic. Development uses the Next HTTPS CLI with ignored local certificates. See [HTTPS setup](../README.md#https).
+## Data and ownership
 
-## Athlete workspace
+[SQL migrations](../supabase/migrations/) define an owner-only model. RLS excludes unauthenticated requests and anonymous sign-ins. Explicit grants limit writable columns. The private schema contains invoker functions for deriving an athlete ID and preventing folder cycles.
 
-The [workspace layout](../src/app/app/layout.tsx) serves five [workspace routes](features/athlete-workspace.md) only in development. The [proxy](../src/proxy.ts) handles this prefix before session maintenance. It skips authentication in development and returns 404 otherwise. The layout independently calls `notFound()` outside development. Neither request parameters nor stored data can enable the preview.
+| Relation | Data and constraints |
+| --- | --- |
+| `profiles` | One row per Auth user, unique normalized username, optional training details, settings JSON and creation time |
+| `folders` | Composite key of owner and folder UUID. Parent belongs to the same owner. Sibling names are unique ignoring case. |
+| `videos` | Composite key of owner and video UUID. Optional folder belongs to the same owner. Metadata insert requires an existing private object. |
+| `storage.objects` | Private `training-videos` bucket. Each object belongs to its uploader under `<account UUID>/<video UUID>`. No client overwrite or path update. |
 
-The [provider](../src/features/workspace/provider.tsx) mounts after hydration. One React context supplies the typed snapshot, current local day, preferences and edit operations to the header and all workspace pages. [Local storage](../src/features/workspace/preview.ts) reads and writes only the versioned development snapshot. No saved snapshot means [deterministic sample records](../src/features/workspace/sample.ts). Unsaved drafts and undo state are ephemeral.
+The [loader](../src/features/workspace/load.ts) reads the current profile and pages through owned metadata by ID. [Row mappers](../src/features/workspace/records.ts) convert SQL fields to the [domain model](../src/features/workspace/model.ts). The browser receives only its own workspace and the email and provider needed by Settings. File bytes load on demand.
 
-The [model](../src/features/workspace/model.ts) contains UserProfile, UserPreferences, Folder and VideoRecord. Nullable parent IDs identify the root. Folder paths follow parent links. Video records store a folder ID, training metadata, tags, notes, a null thumbnail and unavailable analysis. Read-only submission instants and durations are independent of editable calendar dates and local times. [Grouping](../src/features/workspace/dates.ts), [analytics](../src/features/workspace/timeline/aggregate.ts) and [Directory operations](../src/features/workspace/directory/operations.ts) are pure functions.
+## Workspace state and writes
 
-Future production integration must replace the local provider's loading and mutation implementation with authorized operations. Derive ownership server-side, enforce RLS and private storage policies, and keep production data separate from the development key. See [decision 0002](decisions/0002-development-workspace.md).
+The [provider](../src/features/workspace/provider.tsx) shares one in-memory snapshot across workspace pages. A [persistence adapter](../src/features/workspace/persist.ts) writes changed rows through the signed-in client. Changes enter the snapshot after successful writes. Undo applies to reversible edits and moves. A reload fetches other devices' changes. This is a snapshot, with no live synchronization.
 
-## Supabase boundary
+Training dates and times are editable civil values. PostgreSQL sets an immutable submission instant. [Calendar helpers](../src/features/workspace/dates.ts) apply the athlete's timezone to submissions and streaks. Home links to Timeline with submission grouping. Timeline also supports training dates.
 
-- [Configuration](../src/lib/supabase/config.ts) validates the URL and publishable key on client creation. See [setup](../README.md#supabase).
-- The [browser factory](../src/lib/supabase/client.ts) uses `createBrowserClient` from `@supabase/ssr`.
-- The [server factory](../src/lib/supabase/server.ts) creates a client for each request using the asynchronous Next cookie store. It forwards cookie options in writable contexts. Server Components rely on the proxy for refresh writes.
-- The [proxy](../src/proxy.ts) skips the three public pages, static assets and internal Next paths. It passes through without configuration. When configured, it calls `auth.getClaims()` on matching requests, forwards refreshed cookies to the current render and returns cookie and cache headers to the browser. It retains headers across multiple cookie writes.
+[Upload](../src/features/workspace/upload.ts) validates a clip, transfers it with the signed-in Storage client and records its metadata. The browser supplies duration. The [player](../src/features/workspace/directory/player.tsx) downloads the authorized object to a temporary blob URL and revokes it on unmount. Deletion removes objects through Storage before deleting video rows and finally the folder tree. Storage and SQL calls are separate, so partial failures may require a reload and retry. Pose analysis is future work.
 
-Session maintenance grants no access. Check identity and authorize each protected operation at the point of data access. Keep responses containing session changes out of shared caches. There are no sign-in handlers or authenticated user routes.
-
-## Database and storage
-
-The clients expose Supabase Auth, PostgreSQL access and Storage under the caller's session. No tables, policies, buckets, queries or uploads are defined. [Migrations](../supabase/migrations/) is the location for versioned SQL. User-owned data requires Row Level Security and private Storage policies before use. The app has no privileged client.
-
-## Organization and constraints
-
-Keep routes and layout in `src/app`, feature code in `src/features`, integration code in `src/lib` and genuinely shared UI, hooks and types in their respective directories. No video processing, pose model or AI service runs in this application. [The vault](_INDEX.md) is read directly by contributors and never imported by the app.
-
-See [decision 0001](decisions/0001-initial-architecture.md) for the rationale and [README](../README.md) for commands.
+See [decision 0003](decisions/0003-athlete-accounts.md), [the workspace feature](features/athlete-workspace.md), [account flows](features/authentication-ui.md) and [setup](../README.md).

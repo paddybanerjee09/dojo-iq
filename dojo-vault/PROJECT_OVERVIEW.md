@@ -6,9 +6,9 @@ Dojo IQ is an individual training tool for martial artists. Its aim is to make m
 
 ## What exists
 
-The [public introduction](features/landing-page.md) describes the intended workflow and illustrates joint tracking on a drawn pose. The [account screens](features/authentication-ui.md) show which providers are planned. No footage is collected. There are no user accounts or analysis results in the application.
+The [public introduction](features/landing-page.md) describes the intended workflow and illustrates joint tracking on a drawn pose. Athletes can [create an account](features/authentication-ui.md), complete a private profile and enter their personal workspace.
 
-The [athlete workspace](features/athlete-workspace.md) is a development-only preview. It supports a fictional training journal, activity calendar, submission analytics, folder management and local profile and preference changes. Its records contain sample metadata only.
+The [athlete workspace](features/athlete-workspace.md) supports private video upload and playback, folder management, activity calendars, submission statistics, and saved profile and preference changes. New libraries start empty.
 
 ## Product direction
 
@@ -16,7 +16,7 @@ An athlete should eventually be able to review their own training video, inspect
 
 ## Terms
 
-- **Session** means an athlete's training footage and its associated analysis.
+- **Session** means an athlete's training footage and associated training details.
 - **Training date** records when practice took place. **Submission time** records when a video was logged. The submission date in the athlete's timezone determines activity and streaks.
 - **Pose landmark** means an estimated body point in one frame.
 - **Overlay** means a visual annotation aligned with the underlying footage.

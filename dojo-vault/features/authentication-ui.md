@@ -1,22 +1,24 @@
-# Public account screens
+# Accounts and onboarding
 
-## Purpose and behavior
+## Sign up and log in
 
-[/login](../../src/app/(auth)/login/page.tsx) and [/signup](../../src/app/(auth)/signup/page.tsx) introduce the planned sign-in options. Visitors can switch screens or return to Home using the brand or Back to Home. Wide screens place the fighters beside the account controls. Small screens prioritize those controls.
+[/signup](../../src/app/(auth)/signup/page.tsx) and [/login](../../src/app/(auth)/login/page.tsx) share the [account layout](../../src/app/(auth)/layout.tsx) and [form styles](../../src/features/auth/auth.module.css). The brand and Back to Home return to the public site. Visitors with a verified session go directly to `/app`.
 
-Google and Apple buttons are disabled and share a visible, accessible availability notice. The screens accept no input. They make no authentication requests and never imply sign-in succeeded.
+- The [form](../../src/features/auth/auth-form.tsx) accepts an email address and password. Registration requires at least eight characters. [Server actions](../../src/features/auth/actions.ts) call Supabase Auth and redirect to `/app` once a session exists.
+- If registration returns no session, the screen directs the athlete to open the confirmation link in the same browser. The [callback](../../src/app/auth/callback/route.ts) exchanges the PKCE code for a session. Missing or invalid codes return to `/login?error=callback`.
+- [Provider settings](../../src/features/auth/providers.ts) enable Google and Apple independently. Configure each provider in Supabase before enabling its flag. Keep provider secrets there. Use the local [Google mark](../../public/assets/google-g.png) and [Apple button](../../public/assets/continue-apple.png).
+- The callback uses a configured site origin. Development defaults to `https://localhost:3000`. Allow the full `/auth/callback` URL in Supabase. Without a valid origin the app hides OAuth and disables registration. Without a Supabase URL and publishable key, both screens show an availability notice. See [setup](../../README.md#supabase).
 
-## Implementation and data
+## First sign-in
 
-- The [route group layout](../../src/app/(auth)/layout.tsx) renders the shared brand and return link. [AuthScreen](../../src/features/auth/auth-screen.tsx) owns headings, descriptions and links for both modes.
-- [Provider configuration](../../src/features/auth/providers.ts) defines public identifiers, labels, asset paths and presentation states. [ProviderOptions](../../src/features/auth/provider-options.tsx) renders native disabled buttons. Only the unavailable state is used. Loading and error presentations are reserved for future real requests.
-- [Scoped styles](../../src/features/auth/auth.module.css) set sizing, breakpoints and interaction feedback. The [Google mark](../../public/assets/google-g.png) comes from [Google Identity branding](https://developers.google.com/identity/branding-guidelines). The [Apple label and mark](../../public/assets/continue-apple.png) use [Apple’s static button artwork](https://developer.apple.com/documentation/signinwithapple/incorporating-sign-in-with-apple-into-other-platforms). Serve both locally.
-- These public Server Components require no configuration, session, external services or database. The [proxy](../../src/proxy.ts) excludes both routes from refresh.
+The [workspace layout](../../src/app/app/layout.tsx) sends authenticated athletes without a profile to [/onboarding](../../src/app/(auth)/onboarding/page.tsx). Existing profiles return to the workspace. Failed lookups show a retry option.
 
-## Integration boundary
+- The [form](../../src/features/workspace/onboarding/form.tsx) asks for a display name and unique username. It suggests the browser’s time zone and accepts an optional martial art for upload defaults. Athletes can expand Training background to add experience, years, gym and stance.
+- [Shared validation](../../src/features/workspace/profile/fields.ts) normalizes usernames to lowercase and permits 2–30 letters, digits or underscores. The [profile action](../../src/features/workspace/onboarding/actions.ts) verifies the current account again and inserts its own profile and preferences. A retry cannot overwrite an existing profile.
+- New athletes enter an empty [workspace](athlete-workspace.md). They can edit their details in Profile and Settings. Sign out ends the current browser session and returns to the landing page.
 
-Future work requires configuring Google and Apple in Supabase Auth, registering the provider and application redirect URLs and connecting the buttons to OAuth 2.0 and OpenID Connect with PKCE where supported. Implement the server callback, session establishment, error handling and sign-out before enabling access. Review the proxy exclusions at that point. Keep provider secrets outside client bundles and the repository.
+## Access checks
 
-Authentication does not grant access to training data. Verify identity and authorize protected operations separately. No callback, protected route or database policy is part of these screens.
+The [proxy](../../src/proxy.ts) refreshes cookies for the landing page, account pages and workspace. [Server identity checks](../../src/lib/supabase/user.ts) use Supabase Auth and exclude anonymous users. PostgreSQL and private Storage policies enforce ownership on each data operation.
 
-See [implemented architecture](../ARCHITECTURE.md) and [decision 0001](../decisions/0001-initial-architecture.md).
+See [architecture](../ARCHITECTURE.md) and [decision 0003](../decisions/0003-athlete-accounts.md).

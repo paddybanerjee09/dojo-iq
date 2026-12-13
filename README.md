@@ -2,7 +2,7 @@
 
 Computer vision and biomechanical performance analysis for martial artists.
 
-The [landing page](dojo-vault/features/landing-page.md) introduces the planned training review workflow with the original fighters and an illustrative pose overlay. The [account screens](dojo-vault/features/authentication-ui.md) show unavailable provider controls. There are no accounts, OAuth requests, uploads, tracking models or analysis results.
+The [landing page](dojo-vault/features/landing-page.md) leads to [account creation](dojo-vault/features/authentication-ui.md) and the [athlete workspace](dojo-vault/features/athlete-workspace.md). Athletes can upload, organize and review private footage. Pose estimation and technique analysis are planned.
 
 ## Local development
 
@@ -15,11 +15,9 @@ pnpm dev
 
 Open the [landing page](https://localhost:3000), [Log In](https://localhost:3000/login) or [Create Account](https://localhost:3000/signup). Public pages and the build work without environment variables.
 
-### Athlete workspace preview
+### Athlete workspace
 
-Open [the workspace](https://localhost:3000/app) directly during development. No sign-in or Supabase project is needed. Explore a fictional athlete's activity, open a day in Timeline and locate its video records in Directory. The [workspace guide](dojo-vault/features/athlete-workspace.md) covers all five screens and keyboard controls.
-
-Use only sample information. Saved edits live in this browser profile under the development origin. In [Settings → Development](https://localhost:3000/app/settings?section=development), empty the history or reset the entire preview. Exit preview returns to the landing page. Production rejects workspace routes.
+[Create an account](https://localhost:3000/signup) or [open the workspace](https://localhost:3000/app). Complete the profile questions on first sign-in. Training history starts empty. Upload an MP4, MOV or WebM clip up to 50 MiB. The browser must support its codec. Open a video in Directory and select Load video for private playback.
 
 ### HTTPS
 
@@ -37,25 +35,20 @@ In production, terminate TLS at the hosting platform or reverse proxy. Redirect 
 | `pnpm dev` | Start the Next.js HTTPS development server on localhost |
 | `pnpm lint` | Check source and configuration with ESLint |
 | `pnpm typecheck` | Generate route types and run strict TypeScript checks |
-| `pnpm test` | Run workspace domain tests using Node's TypeScript support |
+| `pnpm test` | Run domain, onboarding, upload and PostgreSQL isolation tests locally |
 | `pnpm build` | Produce the production build |
-| `pnpm test:production` | Check public pages and production workspace denial on a loopback server after building |
+| `pnpm test:production` | Check public links and signed-out redirects on a loopback server after building |
 | `pnpm start` | Serve a completed production build behind the TLS endpoint |
 
-## Supabase
+## Supabase setup
 
-To enable the clients, copy [.env.example](.env.example) to `.env.local`. In your Supabase project's Connect dialog, find the HTTPS project URL and publishable key. Setting these values does not enable login. The public pages bypass session refresh.
+1. For a new project, apply the reviewed [SQL migrations](supabase/migrations/) in timestamp order using the Supabase CLI. A project that already has both versions in its migration history requires no reapplication.
+2. Copy [.env.example](.env.example) to `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the project’s Connect dialog. Use only its publishable key. Keep local settings out of Git.
+3. Set `NEXT_PUBLIC_SITE_URL` to the exact app origin. Use `https://localhost:3000` for local HTTPS. Configure the site URL and include `https://localhost:3000/auth/callback` in Supabase Auth’s [redirect allowlist](https://supabase.com/docs/guides/auth/redirect-urls). Add the equivalent HTTPS callback for each deployment.
+4. Enable email/password signups. With email confirmation enabled, use the default confirmation link and open it in the same browser that signed up. Users can log in after confirmation if they switched browsers.
+5. Google and Apple are optional. Configure each provider’s credentials in Supabase Auth before setting its corresponding enable flag. Restart development or rebuild after changing environment variables.
 
-| Variable | Value |
-| --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | The project's API URL |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public client key |
-
-Restart the dev server after changes. Set both values before a production build that uses Supabase. These values are public in the browser. Never put a secret or service-role key in them.
-
-Use `createClient()` from [client.ts](src/lib/supabase/client.ts) in the browser. On the server, await `createClient()` from [server.ts](src/lib/supabase/server.ts) for each request. The [proxy](src/proxy.ts) handles cookie refresh. Protected code must still verify identity and authorize access. See the [Supabase SSR guide](https://supabase.com/docs/guides/auth/server-side/nextjs).
-
-No cloud project, tables, policies or buckets are provisioned by this repository. Put reviewed SQL migrations in [supabase/migrations](supabase/migrations/). Enable Row Level Security on user-owned tables and restrict private Storage objects to authorized users before storing footage.
+The [proxy](src/proxy.ts) refreshes sessions. Server layouts verify identity. PostgreSQL RLS and private Storage policies enforce ownership. [Architecture](dojo-vault/ARCHITECTURE.md) describes the schema and upload lifecycle. Authentication stays unavailable when configuration is missing.
 
 ## Repository map
 

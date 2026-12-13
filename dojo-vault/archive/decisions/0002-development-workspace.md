@@ -2,7 +2,7 @@
 
 Date: 2026-12-13
 
-Status: Active
+Status: Superseded by [0003 — Athlete accounts](../../decisions/0003-athlete-accounts.md)
 
 ## Context
 
@@ -27,8 +27,8 @@ Replace the preview provider with authorized reads and mutations for production.
 
 ## Affected Files
 
-[Proxy](../../src/proxy.ts), [workspace layout](../../src/app/app/layout.tsx), [provider](../../src/features/workspace/provider.tsx), [preview adapter](../../src/features/workspace/preview.ts), [model](../../src/features/workspace/model.ts), [calendar logic](../../src/features/workspace/dates.ts), [Timeline](../../src/features/workspace/timeline/).
+[Proxy](../../../src/proxy.ts), [workspace layout](../../../src/app/app/layout.tsx), [provider](../../../src/features/workspace/provider.tsx), retired preview adapter, [model](../../../src/features/workspace/model.ts), [calendar logic](../../../src/features/workspace/dates.ts), [Timeline](../../../src/features/workspace/timeline/).
 
 ## Related Decisions
 
-[0001 — Initial architecture](0001-initial-architecture.md)
+[0001 — Initial architecture](../../decisions/0001-initial-architecture.md)
