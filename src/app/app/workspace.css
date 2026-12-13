@@ -130,8 +130,28 @@
   .workspace header nav img[width="66"] { width: 2.5rem; }
 }
 html:has(.workspace[data-reduce="true"]),
-.workspace[data-reduce="true"] :is(*, *::before, *::after) {
+.workspace[data-reduce="true"] *,
+.workspace[data-reduce="true"] *::before,
+.workspace[data-reduce="true"] *::after {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
 }
+html:has(.workspace dialog[open]) { overflow: hidden; }
+.ws-warning, .ws-toast {
+  background: var(--color-elevated);
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem .5rem .5rem 1rem;
+  border: 1px solid #595959;
+}
+.ws-warning { justify-content: center; flex-wrap: wrap; color: var(--color-warning); }
+.ws-toast {
+  position: fixed;
+  z-index: 20;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: 1rem;
+  max-width: calc(100% - 2rem);
+}
+.ws-toast > svg { color: var(--color-success); }

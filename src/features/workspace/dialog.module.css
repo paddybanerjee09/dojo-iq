@@ -1,0 +1,30 @@
+.dialog {
+  margin: auto;
+  padding: var(--ws-gap);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: var(--ws-line);
+  width: min(32rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  overscroll-behavior: contain;
+  animation: ws-enter var(--duration-standard) var(--ease-enter);
+}
+.dialog::backdrop { background: rgb(0 0 0 / 70%); }
+.dialog[data-sheet="true"] {
+  width: min(32rem, 100%);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  animation: slide var(--duration-panel) var(--ease-enter);
+}
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-bottom: .75rem;
+  margin-bottom: var(--ws-pad);
+  border-bottom: var(--ws-line);
+}
+@keyframes slide { from { transform: translateX(100%); } }

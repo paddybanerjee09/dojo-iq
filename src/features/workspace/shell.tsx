@@ -8,11 +8,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Wordmark } from "@/components/ui/brand";
 import styles from "@/features/landing/navigation.module.css";
 import { Avatar } from "./avatar";
+import { useWorkspace, WorkspaceProvider } from "./provider";
 
 const pages = ["/app", "/app/timeline", "/app/directory"];
-const profile = { displayName: "Alex Morgan", avatar: null };
 
 function Header() {
+  const { data: { profile } } = useWorkspace();
   const pathname = usePathname();
   const query = useSearchParams().toString();
   const active = pages.indexOf(pathname);
@@ -109,12 +110,12 @@ function Header() {
 export function WorkspaceShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   return (
-    <div className="workspace">
+    <WorkspaceProvider>
       <a className="ws-skip" href="#workspace">Skip to content</a>
       <Header />
       <main key={path} id="workspace" className="frame ws-enter" tabIndex={-1}>
         {children}
       </main>
-    </div>
+    </WorkspaceProvider>
   );
 }
