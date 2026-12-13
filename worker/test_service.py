@@ -1,6 +1,8 @@
 """Run the optional end-to-end test with DOJO_TEST_BAG set to licensed bag footage."""
 import os
 from pathlib import Path
+import subprocess
+import sys
 from time import monotonic, sleep
 from uuid import uuid4
 
@@ -34,6 +36,27 @@ def wait(client, prefix):
             return job
         sleep(.2)
     pytest.fail("Job timed out")
+
+
+def reopen(client, prefix):
+    """Open the same directory in a fresh interpreter with a new worker credential."""
+    subprocess.run([sys.executable, "-c", """
+import os
+from fastapi.testclient import TestClient
+from service import app
+with TestClient(app, base_url="http://127.0.0.1:8765", headers={
+    "authorization": "Bearer "+os.environ["DOJO_WORKER_TOKEN"],
+    "x-owner": os.environ["TEST_OWNER"], "x-library": "verified",
+}) as api:
+    prefix = os.environ["TEST_PATH"]
+    state = api.get(prefix+"state").json()
+    assert state["report"]["revision"] == 2 and len(state["report"]["corrections"]) == 1
+    assert api.get(prefix+"frames?start=0").json()
+    assert api.get(prefix+"playback", headers={"range":"bytes=32-40"}).status_code == 206
+"""], cwd=Path(__file__).parent, env={
+        **os.environ, "DOJO_ANALYSIS_HOME": str(sessions.ROOT), "DOJO_WORKER_TOKEN": uuid4().hex,
+        "TEST_OWNER": client.headers["x-owner"], "TEST_PATH": prefix,
+    }, check=True, timeout=120)
 
 
 def test_bad_media_and_isolation(client):
@@ -80,6 +103,7 @@ def test_real_pipeline(client):
     change = dict(revision=1, edit=dict(op="add", id=str(uuid4()), peak=1.7, actor="you",
                   changes={"contact":"likely_miss", "family":"punch", "side":"left", "subtype":"hook"}))
     assert client.post(prefix+"correct", json=change).json()["report"]["revision"] == 2
+    reopen(client, prefix)
     assert client.post(prefix+"correct", json=change).status_code == 409
     assert client.post(prefix+"interpret", json={"revision":2,"consent":False,"images":False}).status_code == 422
     assert client.post(prefix+"interpret", json={"revision":2,"consent":True,"images":False}).is_success
@@ -95,3 +119,18 @@ def test_real_pipeline(client):
     assert client.delete(prefix+"delete").is_success
     assert client.post(prefix+"retry", json={}).status_code == 404
     assert not list(sessions.ROOT.glob("*/*"))
+
+
+def test_remote_cleanup_does_not_discard_unsubmitted_selections(client):
+    from uuid import UUID
+    root = sessions.directory(UUID(client.headers["x-owner"]), uuid4())
+    root.mkdir(parents=True)
+    sessions.save(root, {"_submitted":False,"stage":"draft"})
+    endpoint = "/"+root.name+"/purge"
+    headers = {"x-library":"verified"}
+    assert client.delete(endpoint, headers=headers).status_code == 409
+    assert root.exists()
+    sessions.update(root, _submitted=True)
+    assert client.delete(endpoint).status_code == 404
+    assert client.delete(endpoint, headers=headers).is_success
+    assert not root.exists()

@@ -158,7 +158,10 @@ def preview(request: Request, video: UUID, config: dict = Body()):
     folder, state = access(request, video)
     selection(config, state)
     with PREVIEW:
-        return pipeline.sample(folder, pipeline.geometry(config, state["media"]))
+        try:
+            return pipeline.sample(folder, pipeline.geometry(config, state["media"]))
+        except InterruptedError:
+            raise HTTPException(409, "Preview timed out. Mark the subjects closer together in time.") from None
 
 
 @app.post("/{video}/validate")

@@ -80,6 +80,15 @@ def test_images_have_separate_opt_in_and_bounded_count(sdk, tmp_path):
     assert all(c.args[2]["actor"] == "you" for c in ai.cropped_image.call_args_list)
 
 
+def test_cancellation_during_redaction_prevents_transmission(sdk, tmp_path):
+    _, parse = sdk
+    stop = Event()
+    ai.cropped_image.side_effect = lambda *_: stop.set()
+    with pytest.raises(sessions.Interrupted):
+        ai.run(tmp_path, stop, {"consent": True, "revision": 2, "images": True})
+    parse.assert_not_called()
+
+
 @pytest.mark.parametrize("payload", [{"consent": False}, {"consent": None}, {"revision": 1}])
 def test_opt_out_or_stale_input_makes_no_request(sdk, tmp_path, payload):
     client, _ = sdk
