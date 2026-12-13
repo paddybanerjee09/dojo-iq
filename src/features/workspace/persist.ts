@@ -41,7 +41,13 @@ export async function persist(client: SupabaseClient, data: WorkspaceData, patch
     // Keep request URLs bounded for large selections. RLS prevents deleting
     // metadata until the Storage API has removed the corresponding object.
     for (let i = 0; i < removed.length; i += 75) {
-      const ids = removed.slice(i, i + 75).map((item) => item.id);
+      const batch = removed.slice(i, i + 75);
+      for (const item of batch) {
+        if (!item.localAnalysis) continue;
+        const response = await fetch("/api/analysis/" + item.id + "/delete", { method: "DELETE" });
+        if (!response.ok) throw new SaveError("Close playback and run pnpm analysis:dev to remove local analysis first.");
+      }
+      const ids = batch.map((item) => item.id);
       const { error } = await client.storage.from(bucket).remove(ids.map((id) => objectKey(owner, id)));
       if (error) throw new SaveError("Couldn’t remove all files. Check your connection and retry.");
       check(await client.from("videos").delete().eq("owner_id", owner).in("id", ids).select("id"), ids.length);

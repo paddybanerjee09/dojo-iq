@@ -35,6 +35,7 @@ export interface VideoRecord {
   trainingDate: string;
   trainingTime: string;
   readonly submittedAt: string;
+  readonly localAnalysis?: boolean;
   readonly duration: number;
   martialArt: string;
   trainingType: string;

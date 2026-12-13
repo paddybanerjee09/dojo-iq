@@ -28,8 +28,8 @@
 .stats > div + div { border-left: var(--ws-line); }
 .stats dt { font-size: .8125rem; color: var(--color-secondary); }
 .stats dd { margin-top: .25rem; font: 800 1.75rem/1.1 var(--font-display); }
-.action { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; font-size: .8125rem; color: var(--color-secondary); }
-.action > button { gap: .625rem; padding-inline: 2rem; }
+.action { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; font-size: .8125rem; color: var(--color-secondary); }
+.action > :is(button, a) { gap: .625rem; padding-inline: 2rem; }
 .row, .row a, .summary, .recent span:not(:nth-child(3)) { display: flex; align-items: center; }
 .row { justify-content: space-between; gap: .75rem; padding-bottom: .625rem; border-bottom: var(--ws-line); }
 .row a { gap: .375rem; min-height: 44px; font-weight: 550; }
@@ -84,7 +84,7 @@
   .streak div { font-size: .75rem; }
   .streak svg { width: 16px; }
   .action { flex-direction: column; gap: .375rem; }
-  .action > button { width: 100%; }
+  .action > :is(button, a) { width: 100%; }
   .row h2 { font-size: 1.5rem; }
   .row a, .summary { font-size: .8125rem; }
   .row a { flex-shrink: 0; }

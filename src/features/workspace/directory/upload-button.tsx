@@ -11,11 +11,11 @@ import type { Parent } from "./library";
 import { validateDetails } from "./operations";
 import styles from "./directory.module.css";
 
-export function UploadButton({ parent, onUploaded }: { parent: Parent; onUploaded?: () => void }) {
+export function UploadButton({ parent, onUploaded, secondary }: { parent: Parent; secondary?: boolean; onUploaded?: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button className="ws-btn ws-primary" onClick={() => setOpen(true)}>
+      <button className={secondary ? "ws-btn text-primary" : "ws-btn ws-primary"} onClick={() => setOpen(true)}>
         <Upload size={18} />Upload Video
       </button>
       {open && <UploadForm parent={parent} close={() => setOpen(false)} done={() => {

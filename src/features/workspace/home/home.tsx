@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Activity, ArrowUpRight, Clapperboard, Clock3, Pencil, Video } from "lucide-react";
+import { Activity, ArrowUpRight, Clapperboard, Clock3, Pencil, ScanLine, Video } from "lucide-react";
 import { UploadButton } from "../directory/upload-button";
 import { Avatar } from "../avatar";
 import { duration, formatDate, groupVideos, localDate, streaks, yearStart } from "../dates";
@@ -18,7 +18,7 @@ function totalTime(videos: VideoRecord[]) {
 }
 
 export function Home() {
-  const { today, timeline, data: { profile, preferences, videos, folders } } = useWorkspace();
+  const { today, timeline, analysisEnabled, data: { profile, preferences, videos, folders } } = useWorkspace();
   const submissions = groupVideos(videos, "submission", preferences.timezone);
   const { current, last } = streaks(submissions.keys(), today);
   const start = yearStart(today);
@@ -64,7 +64,10 @@ export function Home() {
           </dl>
         </div>
         <div className={styles.action}>
-          <UploadButton parent={null} />
+          {analysisEnabled && <Link href="/app/analysis" className="ws-btn ws-primary">
+            <ScanLine size={18} aria-hidden="true" />Analyze Video
+          </Link>}
+          <UploadButton parent={null} secondary={analysisEnabled} />
           <span>Only you can view your footage.</span>
         </div>
       </section>

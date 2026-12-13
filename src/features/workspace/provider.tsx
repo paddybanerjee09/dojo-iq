@@ -11,6 +11,7 @@ import { uploadRecording, type Recording } from "./upload";
 
 export type WorkspaceProps = {
   initial: WorkspaceData;
+  analysisEnabled?: boolean;
   now: string;
   account: { email: string; provider: string };
 };
@@ -22,6 +23,7 @@ type Workspace = {
   saving: boolean;
   error: string;
   data: WorkspaceData;
+  analysisEnabled: boolean;
   timeline: string;
   profileDraft?: ProfileDraft;
   setProfileDraft: (draft?: ProfileDraft) => void;
@@ -47,7 +49,7 @@ function subscribe(listener: () => void) {
   return () => media.removeEventListener("change", listener);
 }
 
-export function WorkspaceProvider({ children, initial, account, now: loadedAt }: WorkspaceProps & { children: ReactNode }) {
+export function WorkspaceProvider({ children, initial, account, analysisEnabled = false, now: loadedAt }: WorkspaceProps & { children: ReactNode }) {
   const path = usePathname();
   const query = useSearchParams().toString();
   const [timeline, setTimeline] = useState("/app/timeline");
@@ -120,7 +122,7 @@ export function WorkspaceProvider({ children, initial, account, now: loadedAt }:
   }
 
   const value: Workspace = {
-    data, account, saving, error, reducedMotion, today, timeline, profileDraft, setProfileDraft,
+    data, account, analysisEnabled, saving, error, reducedMotion, today, timeline, profileDraft, setProfileDraft,
     update: (patch, message, undo) => save(async () => {
       await persist(createClient(), data, patch);
       return patch;
