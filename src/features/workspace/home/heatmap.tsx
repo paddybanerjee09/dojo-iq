@@ -26,7 +26,9 @@ export function Heatmap({ start, submissions }: {
   const [hint, setHint] = useState<{ date: string; left: number; top: number }>();
   useEffect(() => {
     const grid = viewport.current!;
-    grid.scrollLeft = grid.scrollWidth;
+    const recent = () => { grid.scrollLeft = grid.scrollWidth; };
+    recent();
+    window.addEventListener("resize", recent);
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         grid.dataset.visible = "";
@@ -34,7 +36,10 @@ export function Heatmap({ start, submissions }: {
       }
     });
     observer.observe(grid);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", recent);
+    };
   }, [weekStart]);
 
   function show(target: HTMLElement, date: string) {
@@ -65,9 +70,11 @@ export function Heatmap({ start, submissions }: {
             const week = addDays(first, i * 7);
             const end = addDays(week, 6);
             const month = end.slice(0, 7) !== addDays(week, -1).slice(0, 7);
+            const label = i === 0 && Number(start.slice(-2)) <= 17 ? start
+              : month && i < weeks - 1 ? end : "";
             return (
               <div key={week} className={styles.week} style={{ animationDelay: i * 6 + "ms" }}>
-                <span>{month && i < weeks - 1 && end.slice(0, 7) <= today.slice(0, 7) ? months.format(new Date(end)) : ""}</span>
+                <span>{label && months.format(new Date(label))}</span>
                 {labels.map((_, day) => {
                   const date = addDays(week, day);
                   if (date < start || date > today) return <span key={day} />;

@@ -79,6 +79,7 @@
 
 .gridline span {
   right: calc(100% + 8px);
+  white-space: nowrap;
   transform: translateY(-50%);
 }
 
@@ -108,13 +109,13 @@
   color: var(--ws-blue);
 }
 
-.line polyline {
-  stroke-dasharray: 1;
+.line {
   animation: draw var(--duration-panel) var(--ease-enter);
 }
 
 @keyframes draw {
-  from { stroke-dashoffset: 1; }
+  from { clip-path: inset(-4px 100% -4px -4px); }
+  to { clip-path: inset(-4px); }
 }
 
 .dot {

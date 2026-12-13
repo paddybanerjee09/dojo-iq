@@ -39,12 +39,17 @@ export function Rail({ selection }: { selection: Selection }) {
   if (activeIndex > end) indices.push(activeIndex);
 
   useLayoutEffect(() => {
-    centerDate(track.current!, activeIndex, positioned.current && !reducedMotion);
+    const rail = track.current!;
+    centerDate(rail, activeIndex, positioned.current && !reducedMotion);
     positioned.current = true;
     if (moveFocus.current) {
       track.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true });
       moveFocus.current = false;
     }
+    // Recenter after a change of orientation without fighting manual panning.
+    const resize = () => centerDate(rail, activeIndex, false);
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
   }, [date, activeIndex, reducedMotion]);
 
   function keyDown(event: KeyboardEvent) {

@@ -36,7 +36,7 @@ export function Home() {
               <h1 className="ws-title">{profile.displayName}</h1>
               <p className="ws-muted">@{profile.username}</p>
               {(sports.length > 0 || profile.experience) && <p className={styles.sports}>
-                {sports.join(" · ")}
+                {sports.length > 0 && <strong>{sports.join(" · ")}</strong>}
                 {profile.experience && <span>{profile.experience}</span>}
               </p>}
             </div>

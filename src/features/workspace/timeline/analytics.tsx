@@ -92,7 +92,7 @@ function Plot({ buckets, interval, metric }: {
         {!bars && (
           <svg className={styles.line} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
             <polyline points={values.map((_, i) => `${x(i)},${y(i)}`).join(" ")}
-              vectorEffect="non-scaling-stroke" pathLength="1" stroke="currentColor"
+              vectorEffect="non-scaling-stroke" stroke="currentColor"
               strokeWidth="2" strokeLinejoin="round" fill="none" />
           </svg>
         )}
