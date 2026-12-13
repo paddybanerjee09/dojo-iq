@@ -19,3 +19,8 @@ supabase/.branches/
 /certificates/
 .DS_Store
 Thumbs.db
+/worker/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.onnx
