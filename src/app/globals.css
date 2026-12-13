@@ -30,6 +30,7 @@
   --duration-hover: 125ms;
   --duration-standard: 175ms;
   --duration-panel: 225ms;
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
   --default-transition-duration: var(--duration-standard);
 }
 
@@ -38,6 +39,15 @@
     color-scheme: dark;
     --focus-ring: 2px solid var(--color-primary);
     --focus-offset: 4px;
+    --header-height: 4.25rem;
+    scroll-padding-block-start: var(--header-height);
+    scroll-behavior: smooth;
+  }
+
+  @media (width >= 56rem) {
+    :root {
+      --header-height: 5rem;
+    }
   }
 
   body {
@@ -52,9 +62,65 @@
     outline-offset: var(--focus-offset);
   }
 
+  :where(a, button) {
+    touch-action: manipulation;
+  }
+
   ::selection {
     background: var(--color-brand-red);
     color: var(--color-primary);
+  }
+}
+
+@layer components {
+  .frame {
+    width: min(100% - 2 * var(--spacing-gutter), 85rem);
+    margin-inline: auto;
+  }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-field);
+    font-size: 0.9375rem;
+    font-weight: 650;
+    transition: background-color var(--duration-hover), transform var(--duration-hover);
+  }
+
+  .action-primary {
+    color: white;
+    background: var(--color-brand-red);
+  }
+
+  .action-primary:hover {
+    background: color-mix(in srgb, var(--color-brand-red) 89%, black);
+  }
+
+  .action svg {
+    transition: translate var(--duration-standard) var(--ease-enter);
+  }
+
+  .action-primary:hover svg {
+    translate: 3px;
+  }
+
+  .action:active {
+    transform: scale(0.98);
+  }
+
+  .enter {
+    animation: enter 480ms var(--ease-enter) var(--delay, 0s) backwards;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
 
@@ -62,9 +128,8 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }

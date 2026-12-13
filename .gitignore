@@ -2,6 +2,7 @@
 /node_modules/
 /.pnpm-store/
 /.next/
+/.next-https/
 /out/
 /coverage/
 *.tsbuildinfo
@@ -15,5 +16,6 @@ next-env.d.ts
 supabase/.temp/
 supabase/.branches/
 *.pem
+/certificates/
 .DS_Store
 Thumbs.db

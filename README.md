@@ -13,7 +13,17 @@ pnpm install
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The public page and build work without environment variables.
+Open [localhost:3000](https://localhost:3000). Public pages and the build work without environment variables.
+
+### HTTPS
+
+`pnpm dev` binds to localhost using [Next.js development HTTPS](https://nextjs.org/docs/app/api-reference/cli/next#using-https-during-development). On first use, Next downloads mkcert and may prompt to install its development CA into the local trust store. Approve only on a development machine you control. Restart the browser if needed. Keep the generated `certificates/` directory and the mkcert CA key private. If setup fails or Next reports an insecure fallback, stop the server and resolve certificate trust before continuing. Never bypass verification.
+
+For an existing trusted local certificate, use `pnpm dev --experimental-https-key certificates/localhost-key.pem --experimental-https-cert certificates/localhost.pem`. Include `--experimental-https-ca` with the local CA PEM path when needed.
+
+If another Next development process holds the project lock, set `DOJO_HTTPS_PREVIEW=1` for the preview process only and use a free port. This isolates its output in `.next-https/`.
+
+In production, terminate TLS at the hosting platform or reverse proxy. Redirect all plaintext requests to HTTPS there and keep the Next origin private. Production responses set [HSTS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security) for one year. It takes effect after the first secure response, so the edge redirect is essential.
 
 | Command | Purpose |
 | --- | --- |
