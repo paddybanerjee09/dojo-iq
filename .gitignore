@@ -1,0 +1,19 @@
+# Package manager and generated output
+/node_modules/
+/.pnpm-store/
+/.next/
+/out/
+/coverage/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+
+# Local settings and credentials
+.env*
+!.env.example
+.vercel/
+supabase/.temp/
+supabase/.branches/
+*.pem
+.DS_Store
+Thumbs.db

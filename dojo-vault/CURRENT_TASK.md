@@ -21,17 +21,19 @@ Commit the vault, scaffold the app, define design tokens, set up Supabase, impor
 ## Current Decisions
 
 - Use a project-local repository tracking GitHub main to isolate this workspace from a parent repository. Done.
-- Install the missing Impeccable and UI/UX Pro Max skills in Codex at the user's request.
+- Installed Impeccable and UI/UX Pro Max in Codex. Use the project brief for product and visual direction, with a single guide and vault instead of extra design files.
+- Use the requested near-black athletic palette and locally packaged Barlow Condensed and Inter for reliable builds without external font requests.
+- Use Next 16 with TypeScript 6 and ESLint 9 for compatibility with the Next ESLint preset. ESLint 10 exceeds the peer range of its React, JSX accessibility and import plugins. Pin pnpm 11 to the available version. Scope Turbopack to this directory because an unrelated lockfile exists above the repository.
 - Keep the public page independent of Supabase. No auth flow, schema, storage resources, AI or computer vision during initialization.
 - Use the original transparent PNG as the source for a lossless WebP and proportional square icon. No matching WebP was found.
 
 ## Completed Work
 
-Inspected the empty workspace, fetched the existing README and history, and established the vault and agent conventions.
+The memory workflow is committed. Scaffolded configuration and root layout, installed both skills and defined the visual system.
 
 ## Remaining Work
 
-Verify skill installation. Implement and check the app, document it, finalize memory and publish.
+Verify tooling, implement tokens, Supabase, original assets and the page. Finish docs and verification before publishing.
 
 ## Relevant Files
 
@@ -43,8 +45,8 @@ No project credentials supplied. Only local Supabase checks are in scope.
 
 ## Verification Status
 
-Confirmed the repository root, origin and clean starting tree. Review the initial docs for the first commit.
+pnpm installed the pinned stack. The Impeccable engine and UI/UX Pro Max search both run. Next generated route types. Verify ESLint and review the scoped framework commit.
 
 ## Next Action
 
-Scaffold the strict App Router project with pnpm.
+Commit the scaffold, then load the font packages and apply the design tokens.
