@@ -30,5 +30,10 @@ Ship the authenticated, local four-mode video analysis journey from Home through
 ## Known Issues and Blockers
 - No OpenAI key detected. Test the integration without private data and keep local reporting independent.
 
+## Verification Status
+- Shared mode, duplicate identity, restart recovery and isolation tests passed. Private service replay, malformed input, cross-owner denial, correction, cancellation, retry and cleanup passed with the licensed bag clip.
+- Verified the pinned ONNX weights and GPU plus CPU runs. The 1080p shadow fixture had four candidates and 60/60 usable samples over two seconds. A manually checked two-second bag segment yielded one likely contact at the reviewed 0.60 s timestamp. The partner samples have obscured tracks, uncertain kicks and one missed punch. These examples informed the rules.
+- Wizard checks with isolated client calls passed on keyboard and touch. The first integrated launcher health check timed out under concurrent tests and the browser could not connect. Extended cold-start allowance. Full checks and live worker browser flow pending.
+
 ## Next Action
-Prove media and model runtime, then connect the owner-checked analysis path.
+Complete end-to-end checks, review the staged milestones, document measured behavior and clean up temporary test services.

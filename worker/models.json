@@ -1,0 +1,25 @@
+{
+  "runtime": "onnxruntime-directml==1.24.4",
+  "detector": {
+    "name": "RTMDet-nano person",
+    "purpose": "Person candidates from 320x320 BGR, class 0 with embedded NMS",
+    "source": "https://huggingface.co/bukuroo/RTMDet-ONNX",
+    "revision": "0aad4e073d3734576910b25ed7cbe81eb830e58c",
+    "filename": "rtmdet-n-person.onnx",
+    "size": 4033639,
+    "sha256": "02c067786c150044fea7ede0e802dd18a1114ee7d776a3125d2d2989b846eb26",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/open-mmlab/mmdetection/tree/main/configs/rtmdet"
+  },
+  "pose": {
+    "name": "RTMPose-m wholebody",
+    "purpose": "256x192 RGB SimCC. Retain COCO body 0-16, left big toe, small toe, heel 17-19 and right equivalents 20-22. Discard outputs 23-132.",
+    "source": "https://huggingface.co/bukuroo/RTMPose-ONNX",
+    "revision": "17b0269964906abde92830696d3040d41fa4c67f",
+    "filename": "rtmpose-m-wholebody.onnx",
+    "size": 71853616,
+    "sha256": "465259a2e6c0f434ec5a5097640d6a439106c423e942ddbab7c6eaa02cc00c8a",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/open-mmlab/mmpose/tree/main/configs/wholebody_2d_keypoint/rtmpose/coco-wholebody"
+  }
+}
