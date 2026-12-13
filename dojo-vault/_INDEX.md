@@ -4,6 +4,10 @@ Read [CURRENT_TASK.md](CURRENT_TASK.md) first, then open only the entries releva
 
 | Category | File | Purpose |
 | --- | --- | --- |
-| Working memory | [CURRENT_TASK.md](CURRENT_TASK.md) | Sole location for active and suspended work |
+| Working memory | [CURRENT_TASK.md](CURRENT_TASK.md) | Active and suspended work |
+| Product | [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) | Audience, scope and terminology |
+| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) | Runtime structure, data flow and service boundaries |
+| Decision | [decisions/0001-initial-architecture.md](decisions/0001-initial-architecture.md) | Initial architecture rationale |
+| Feature | [features/landing-page.md](features/landing-page.md) | Public introduction and interaction |
 
-Archived documents under `archive/` are for historical investigation only.
+No research documents are indexed. Archived documents under `archive/` are for historical investigation only.
