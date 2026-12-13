@@ -61,3 +61,11 @@ test("metadata changes move training history and preserve immutable submission d
   assert.throws(() => edit({ trainingDate: "2026-12-13" }));
   assert.throws(() => edit({ trainingTime: "24:00" }));
 });
+
+test("a timezone change does not invalidate an unchanged training day", () => {
+  const today = "2026-11-30";
+  const edited = editVideo(library, first.id, { ...first, notes: "Updated" }, today);
+  assert.equal(edited.videos[0].notes, "Updated");
+  assert.equal(edited.videos[0].trainingDate, first.trainingDate);
+  assert.throws(() => editVideo(library, first.id, { ...first, trainingDate: "2026-12-02" }, today));
+});

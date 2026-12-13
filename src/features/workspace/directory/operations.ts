@@ -75,7 +75,11 @@ export function editVideo({ videos }: Library, id: string, input: Metadata, toda
   const name = validatedName(input.name);
   const martialArt = input.martialArt.trim();
   const trainingType = input.trainingType.trim();
-  if (!validDate(trainingDate) || trainingDate < "1900-01-01" || trainingDate > today) {
+  // A timezone change can put an existing civil date ahead of local today.
+  const original = videos.find((video) => video.id === id);
+  if (!original) throw new Error("This video no longer exists.");
+  if (!validDate(trainingDate) || trainingDate < "1900-01-01" ||
+    (trainingDate > today && trainingDate !== original.trainingDate)) {
     throw new Error("Enter a training date from January 1, 1900 through today.");
   }
   if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(trainingTime)) {

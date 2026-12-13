@@ -145,7 +145,8 @@ function VideoEditor({ video, cancel, saved }: { video: VideoRecord; cancel: () 
       </label>
       <div className={styles.fields}>
         <label>Training date
-          <input className="ws-field" type="date" min="1900-01-01" max={today} name="trainingDate" defaultValue={video.trainingDate} required />
+          <input className="ws-field" type="date" min="1900-01-01" max={video.trainingDate > today ? video.trainingDate : today}
+            name="trainingDate" defaultValue={video.trainingDate} required />
         </label>
         <label>Training time
           <input className="ws-field" type="time" name="trainingTime" defaultValue={video.trainingTime} required />

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { addDays, duration, formatDate, weekday } from "../dates";
 import { useWorkspace } from "../provider";
 import { PeriodControls } from "./controls";
-import { dayLabel, distance, type Selection } from "./history";
+import { dayLabel, distance, timeFor, type Selection } from "./history";
 import { usePreview, VideoSummary } from "./preview";
 import styles from "./timeline.module.css";
 
@@ -134,7 +134,7 @@ export function Rail({ selection }: { selection: Selection }) {
                     <button key={video.id} className={styles.marker}
                       data-selected={video.id === videoId}
                       tabIndex={day === date ? 0 : -1}
-                      aria-label={`Inspect ${video.name}, ${formatDate(video.trainingDate, preferences)}, ${duration(video.duration)}`}
+                      aria-label={`Inspect ${video.name}, ${selection.basis} ${formatDate(day, preferences)}, ${timeFor(video, selection.basis, preferences)}, ${duration(video.duration)}`}
                       aria-haspopup="dialog"
                       {...preview(() => <VideoSummary video={video} />)}
                       onClick={() => inspect(video)}

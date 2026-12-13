@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { duration, formatDate } from "../dates";
+import { duration, formatDate, localDate } from "../dates";
 import { folderPath, type VideoRecord } from "../model";
 import { useWorkspace } from "../provider";
 import { timeFor } from "./history";
@@ -11,8 +11,12 @@ export function VideoSummary({ video }: { video: VideoRecord }) {
     <div className={styles.summary}>
       <strong>{video.name}</strong>
       <div>
-        {formatDate(video.trainingDate, preferences)} · {timeFor(video, "training", preferences)}
+        Training · {formatDate(video.trainingDate, preferences)} · {timeFor(video, "training", preferences)}
         {" · "}{duration(video.duration)}
+      </div>
+      <div>
+        Submitted · {formatDate(localDate(video.submittedAt, preferences.timezone), preferences)}
+        {" · "}{timeFor(video, "submission", preferences)}
       </div>
       <div>{folderPath(folders, video.folderId)}</div>
     </div>
