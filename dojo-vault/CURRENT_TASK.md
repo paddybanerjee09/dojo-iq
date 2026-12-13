@@ -24,20 +24,24 @@ Commit the vault, scaffold the app, define design tokens, set up Supabase, impor
 - Installed Impeccable and UI/UX Pro Max in Codex. Use the project brief for product and visual direction, with a single guide and vault instead of extra design files.
 - Use the requested near-black athletic palette and locally packaged Barlow Condensed and Inter for reliable builds without external font requests.
 - Use Next 16 with TypeScript 6 and ESLint 9 for compatibility with the Next ESLint preset. ESLint 10 exceeds the peer range of its React, JSX accessibility and import plugins. Pin pnpm 11 to the available version. Scope Turbopack to this directory because an unrelated lockfile exists above the repository.
-- Keep the public page independent of Supabase. No auth flow, schema, storage resources, AI or computer vision during initialization.
+- Use separate Supabase SSR factories and a Next.js proxy to forward refreshed cookies and cache headers. Keep the public page independent of Supabase. No auth flow, schema, storage resources, AI or computer vision during initialization.
 - Use the original transparent PNG as the source for a lossless WebP and proportional square icon. No matching WebP was found.
 
 ## Completed Work
 
-The memory workflow is committed. Scaffolded configuration and root layout, installed both skills and defined the visual system.
+Committed the workflow and strict framework scaffold. Installed and consulted both design skills. Defined the design guide and Tailwind theme.
 
 ## Remaining Work
 
-Verify tooling, implement tokens, Supabase, original assets and the page. Finish docs and verification before publishing.
+Implement Supabase, import assets, build the page and verify the result. Finalize docs and publish.
 
 ## Relevant Files
 
 `AGENTS.md`, `UI_GUIDE.md`, `README.md`, `src/app/`, `src/lib/supabase/`, `public/assets/`, `dojo-vault/`.
+
+## Failed Approaches
+
+Inter variable has no latin.css entry. Use the package index with Unicode ranges. Avoid a generated minimum-age exception by selecting an earlier release.
 
 ## Known Issues and Blockers
 
@@ -45,8 +49,8 @@ No project credentials supplied. Only local Supabase checks are in scope.
 
 ## Verification Status
 
-pnpm installed the pinned stack. The Impeccable engine and UI/UX Pro Max search both run. Next generated route types. Verify ESLint and review the scoped framework commit.
+Install, initial types and lint passed. Both skills run. PostCSS compiled the theme with both fonts. Checked all 13 colors against the guide.
 
 ## Next Action
 
-Commit the scaffold, then load the font packages and apply the design tokens.
+Commit the theme and implement the credential-optional Supabase clients.

@@ -1,1 +1,70 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/barlow-condensed/latin-800.css";
+@import "@fontsource/barlow-condensed/latin-800-italic.css";
+
+@theme static {
+  --color-canvas: #0d0d0d;
+  --color-surface: #151515;
+  --color-elevated: #1c1c1c;
+  --color-hover: #252525;
+  --color-border: #303030;
+  --color-primary: #f5f5f5;
+  --color-secondary: #a3a3a3;
+  --color-muted: #858585;
+  --color-brand-red: #e10600;
+  --color-brand-blue: #1769ff;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  --font-sans: "Inter Variable", Arial, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1.5rem, 6vw, 7rem);
+  --radius-panel: 0px;
+  --radius-control: 2px;
+  --radius-field: 4px;
+  --radius-interactive: 6px;
+
+  --duration-hover: 125ms;
+  --duration-standard: 175ms;
+  --duration-panel: 225ms;
+  --default-transition-duration: var(--duration-standard);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --focus-ring: 2px solid var(--color-primary);
+    --focus-offset: 4px;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+    scrollbar-color: var(--color-muted) var(--color-surface);
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  ::selection {
+    background: var(--color-brand-red);
+    color: var(--color-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
