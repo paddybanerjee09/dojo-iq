@@ -1,0 +1,143 @@
+.layout {
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: 53fr 47fr;
+}
+
+.back {
+  position: absolute;
+  z-index: 1;
+  left: var(--spacing-gutter);
+  top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--color-secondary);
+  transition: color var(--duration-hover);
+}
+
+.back:hover {
+  color: var(--color-primary);
+}
+
+.back svg {
+  transition: translate var(--duration-hover);
+}
+
+.back:hover svg {
+  translate: -3px;
+}
+
+.identity, .panel {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.identity {
+  padding: 5rem 0;
+}
+
+.identity a {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: min(43vw, 75svh, 45rem);
+  font-size: clamp(5rem, 9vw, 10rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.panel {
+  padding: 4rem 2rem;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+}
+
+.screen {
+  width: min(100%, 26rem);
+}
+
+.screen h1 {
+  font-size: clamp(2.75rem, 4vw, 3.5rem);
+}
+
+.provider {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px;
+  font: 500 14px/20px "Google Sans", var(--font-sans);
+  background: white;
+  color: #1f1f1f;
+  border: 1px solid #747775;
+  border-radius: var(--radius-field);
+  transition: box-shadow var(--duration-hover), transform var(--duration-hover);
+}
+
+.provider:enabled:hover {
+  cursor: pointer;
+  box-shadow: 0 0 0 2px var(--color-muted);
+}
+
+.provider:enabled:active {
+  transform: scale(0.98);
+}
+
+.provider:disabled {
+  cursor: not-allowed;
+}
+
+.provider[aria-busy="true"] {
+  cursor: progress;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (width < 56rem) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto auto 1fr;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .back {
+    position: static;
+    justify-self: start;
+    margin-top: 0.75rem;
+  }
+
+  .identity {
+    grid-row: 3;
+    padding: 1.25rem 0 2.5rem;
+  }
+
+  .identity a {
+    width: min(36vw, 8.75rem);
+    font-size: 2.75rem;
+  }
+
+  .panel {
+    grid-row: 4;
+    background: none;
+    border: 0;
+    padding: 0 0 2rem;
+  }
+}

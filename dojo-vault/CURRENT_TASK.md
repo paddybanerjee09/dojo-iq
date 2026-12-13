@@ -42,9 +42,11 @@ Read project guidance, architecture, product, feature, design and source. The br
 
 ## Next Action
 
-Build shared login and signup pages with an illustration on desktop and compact branding on mobile. Use equal white disabled provider controls, official local graphics, and a visible explanation. Keep the provider state separate from layout. Use Google’s type sizing and Apple’s pre-rendered label to preserve their identities.
+Refine short mobile spacing, provider balance, footer wrapping, navigation focus, and in-development messaging based on screenshots. Then run the complete validation matrix, inspect production headers and reconcile documentation.
 
 ## Verification Status
+
+Login and signup are implemented. Typecheck passed. Both public pages rendered over trusted HTTPS at all six widths, with two disabled buttons, no fields, no external requests, no console errors, working mode links and a home link. A broad button count included a framework control, so the assertion was scoped to main.
 
 The responsive workflow and footer are implemented. Inspected desktop and narrow screenshots. The hero, header and footer fragments landed at the header offset and selected matching navigation links in Chrome. No network or console issues.
 

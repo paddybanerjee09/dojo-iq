@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 export function Wordmark() {
   return (
@@ -9,22 +8,15 @@ export function Wordmark() {
   );
 }
 
-export function Brand({ fromAuth = false }: { fromAuth?: boolean }) {
-  const mark = (
-    <>
+export function Brand() {
+  return (
+    <a
+      href="#home"
+      aria-label="Dojo IQ home"
+      className="inline-flex min-h-11 items-center gap-2 text-3xl"
+    >
       <Image src="/assets/logo.webp" width={66} height={44} alt="" />
       <Wordmark />
-    </>
-  );
-  const className = "inline-flex min-h-11 items-center gap-2 text-3xl";
-
-  return fromAuth ? (
-    <Link href="/#home" className={className} aria-label="Dojo IQ home">
-      {mark}
-    </Link>
-  ) : (
-    <a href="#home" className={className} aria-label="Dojo IQ home">
-      {mark}
     </a>
   );
 }
