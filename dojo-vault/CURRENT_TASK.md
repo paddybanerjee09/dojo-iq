@@ -40,8 +40,10 @@ Read project guidance, architecture, product, feature, design and source. The br
 
 ## Next Action
 
-Implement the sticky navigation and hero.
+Add About and one-time reveals. The custom SVG uses neutral illustration shades to distinguish body planes, blue pose lines and white joints on a dark field. Keep the demonstration labeled and free of measurements. Then verify fragments with both sections present.
 
 ## Verification Status
+
+Navigation and hero are implemented. TypeScript and ESLint passed. Chrome captured all six hero widths with no overflow, external requests or browser errors. Escape closed the menu and returned focus. Balanced the description after inspection.
 
 Foundation typecheck and lint passed. Next generated its separate type paths for the isolated preview. Node verified the local TLS certificate via the Windows trust store with a 200 response.
