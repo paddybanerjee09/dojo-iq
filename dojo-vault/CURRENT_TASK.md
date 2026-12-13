@@ -32,4 +32,4 @@ Development gate, shared header, route shells and common controls. Added lucide-
 Targeted navigation lint passed. Initial repository typecheck saw unresolved imports in work in progress for sibling screens. Repeat after provider integration.
 
 ## Next Action
-Directory search, hierarchy and sorting pass focused tests. Integrate the browser, bulk operations, confirmation dialogs and edit sheet.
+All 17 domain tests pass. In Chrome, created a folder, moved and renamed a video, edited its date and checked the new path and date in Timeline. Review Settings, then verify production denial and responsive interactions.
