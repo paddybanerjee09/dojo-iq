@@ -39,7 +39,11 @@ Red and blue identify corners. Use separate cues for performance grades. Keep at
 
 Use a 4px spacing unit. Use 8–12px within groups, 16–24px between controls or related blocks and larger gaps between regions. Align content to shared columns and use thin rules at meaningful boundaries.
 
-**Landing pages.** State the purpose immediately. Pair an assertive headline with an authentic image or the supplied mark. Use asymmetry, open space, full-width divisions and a restrained red accent. Show a primary action only when the destination or operation works.
+**Landing pages.** Center the original fighters above the italic Barlow Condensed 800 wordmark. Let the artwork set the scale. Use an Inter tagline, balanced description and paired actions. Keep the development status beside the navigation brand while capabilities are planned. Follow the opening with a two-column editorial spread, ruled descriptions and an ordered workflow. Preserve reading order when columns stack. Link primary actions to real destinations.
+
+**Public grid.** The shared frame caps content at 85rem with fluid gutters. Use one small viewport height for the opening on typical displays. Allow shorter screens to scroll. The sticky header is 5rem tall or 4.25rem below 56rem. Use its variable for the fragment offset. Mark the current location with a moving underline or a short rule in the mobile disclosure. Keep account links together when the footer wraps.
+
+**Account pages.** Give the mark and the task separate regions on wide screens. Stack them below 56rem and switch to a compact horizontal mark on short screens. Keep the return link visible. Give providers equal space on white with official local artwork and their prescribed typography where available. Keep disabled states legible and state the reason in text. Reserve loading and error treatments for real provider states.
 
 **Analysis screens.** Give footage the largest region. Keep navigation compact, with clear section names, consistent icons and visible current-page indicators. Group playback, timeline and overlay controls around the viewport. Align supporting values and group related measurements in an inspection panel. Let secondary details expand on demand. Keep headings subordinate to the footage.
 
@@ -74,9 +78,13 @@ These conventions apply when analysis capabilities exist.
 
 Use [the supplied fighters](public/assets/logo.webp) with their original proportions, composition, colors and transparency. No added text, filters, effects, gradients or decorative backgrounds on the mark. Center it proportionally on a transparent square for [the icon](src/app/icon.png). Favor authentic training environments, equipment, technique and high-contrast athletic photography for additional imagery.
 
+Keep peripheral movement lines separate from the mark. Use red on the left and blue on the right. In the illustrative pose diagram, neutral facets show the body, blue segments connect landmarks and white rings mark joints. Label the demo, provide a keyboard-operable overlay switch and omit numerical claims.
+
 ## Motion and feedback
 
 Use 100–150ms for hover feedback, 150–200ms for standard transitions and 200–250ms for panel movement. Prefer brief opacity or directional changes and smooth progress updates. Respect reduced motion. Keep all motion clear of playback, frame inspection and data reading.
+
+Public entrances use the shared ease-out curve and a short stagger. Draw the paths once and let the scroll cue settle after two cycles. Reveal section content only on its first entry. Keep the default content visible before enhancement. Under reduced motion, remove transitions, keyframes, delays and smooth scrolling.
 
 Report actual processing stages. Use indeterminate feedback when progress cannot be measured. Keep loading and error states legible and specific. Never invent a percentage or stage.
 

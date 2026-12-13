@@ -6,7 +6,7 @@ Dojo IQ is an individual training tool for martial artists. Its aim is to make m
 
 ## What exists
 
-The [public introduction](features/landing-page.md) describes the product and its intended workflow. No footage is collected. There are no user accounts or analysis results in the application.
+The [public introduction](features/landing-page.md) describes the intended workflow and illustrates joint tracking on a drawn pose. The [account screens](features/authentication-ui.md) show which providers are planned. No footage is collected. There are no user accounts or analysis results in the application.
 
 ## Product direction
 

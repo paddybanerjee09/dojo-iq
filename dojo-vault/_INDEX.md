@@ -8,6 +8,7 @@ Read [CURRENT_TASK.md](CURRENT_TASK.md) first, then open only the entries releva
 | Product | [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) | Audience, scope and terminology |
 | Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) | Runtime structure, data flow and service boundaries |
 | Decision | [decisions/0001-initial-architecture.md](decisions/0001-initial-architecture.md) | Initial architecture rationale |
-| Feature | [features/landing-page.md](features/landing-page.md) | Public introduction and interaction |
+| Feature | [features/landing-page.md](features/landing-page.md) | Section navigation, pose demonstration and planned workflow |
+| Feature | [features/authentication-ui.md](features/authentication-ui.md) | Public account screens and inactive provider boundary |
 
 No research documents are indexed. Archived documents under `archive/` are for historical investigation only.

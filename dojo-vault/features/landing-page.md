@@ -1,33 +1,23 @@
-# Public introduction
+# Public landing page
 
-## Purpose
+## Purpose and behavior
 
-Introduce Dojo IQ to martial artists and explain the planned use of training footage.
+The [root page](../../src/app/page.tsx) introduces the planned product to martial artists and coaches. It collects no footage and produces no analysis.
 
-## User-Facing Behavior
+- Home presents the supplied red and blue fighters and the product description. Create Account opens the [registration interface](authentication-ui.md). The secondary action goes to How It Works and the scroll cue goes to About.
+- About explains four planned capabilities. A labeled demonstration shows a drawn boxer with a joint overlay. Visitors can toggle it with the checkbox. The illustration contains no measured values, video, model output or athlete data.
+- How It Works connects Upload, Analyze, Understand and Improve. The sequence runs horizontally from 64rem and vertically below it. A closing account link and the footer complete the page.
 
-The root page shows the product name, development status, fighter artwork and “Train with precision.” A visitor can open “How it will work” by pointer or keyboard to read about the intended video review workflow.
+## Navigation and motion
 
-## Implementation
+[Section definitions](../../src/features/landing/sections.ts) supply the header and footer links. Use native `#home`, `#about` and `#how-it-works` fragments. The sticky [navigation](../../src/features/landing/navigation.tsx) tracks section positions and marks the current location. CSS scroll padding reserves the header height.
 
-The App Router prerenders the page. A native `details` element handles expansion. The layout places the artwork below the heading on phones and portrait screens and alongside it on wider landscape screens.
+Below 56rem the menu opens as a disclosure. Tab moves through its links. Escape closes it and returns focus to the toggle. Selecting a section, clicking outside or moving focus out dismisses it. The footer provides the same destinations without requiring JavaScript. The copyright year is evaluated at prerender.
 
-## Relevant Files
+[Reveal](../../src/features/landing/reveal.tsx) observes first entry and disconnects. Content is visible by default. Reduced motion removes smooth scrolling, transitions and keyframes. The overlay checkbox works through CSS.
 
-[Page](../../src/app/page.tsx), [layout and metadata](../../src/app/layout.tsx), [global CSS](../../src/app/globals.css), [logo](../../public/assets/logo.webp), [icon](../../src/app/icon.png).
+## Content and dependencies
 
-## Data Dependencies
+Edit section copy directly in [Hero](../../src/features/landing/hero.tsx), [About](../../src/features/landing/about.tsx) and [Workflow](../../src/features/landing/workflow.tsx). The [pose diagram](../../src/features/landing/pose-figure.tsx) is local SVG. [Footer](../../src/features/landing/footer.tsx) and navigation share the [brand](../../src/components/ui/brand.tsx). Preserve the proportions and transparency of the [original artwork](../../public/assets/logo.webp).
 
-All text and assets are local. No session, external API or database is required.
-
-## Important Constraints
-
-Preserve the fighters' proportions and transparency. Keep the disclosure keyboard accessible and the active focus ring visible. Follow [UI_GUIDE.md](../../UI_GUIDE.md).
-
-## Known Limitations
-
-This is an introduction only. It does not accept footage or produce analysis.
-
-## Related Decisions
-
-[0001 — Initial architecture](../decisions/0001-initial-architecture.md).
+No external service, account or environment variable is required. See [UI guide](../../UI_GUIDE.md), [architecture](../ARCHITECTURE.md) and [decision 0001](../decisions/0001-initial-architecture.md).

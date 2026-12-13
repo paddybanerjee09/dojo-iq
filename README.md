@@ -2,7 +2,7 @@
 
 Computer vision and biomechanical performance analysis for martial artists.
 
-The public landing page introduces the product. It includes the original fighter artwork and a short explanation of the planned analysis workflow. Supabase clients and session refresh plumbing are in place. There is no sign-in screen, dashboard, footage upload, pose tracking, AI analysis or training history yet.
+The [landing page](dojo-vault/features/landing-page.md) introduces the planned training review workflow with the original fighters and an illustrative pose overlay. The [account screens](dojo-vault/features/authentication-ui.md) show unavailable provider controls. There are no accounts, OAuth requests, uploads, tracking models or analysis results.
 
 ## Local development
 
@@ -13,7 +13,7 @@ pnpm install
 pnpm dev
 ```
 
-Open [localhost:3000](https://localhost:3000). Public pages and the build work without environment variables.
+Open the [landing page](https://localhost:3000), [Log In](https://localhost:3000/login) or [Create Account](https://localhost:3000/signup). Public pages and the build work without environment variables.
 
 ### HTTPS
 
@@ -28,15 +28,15 @@ In production, terminate TLS at the hosting platform or reverse proxy. Redirect 
 | Command | Purpose |
 | --- | --- |
 | `pnpm install` | Install dependencies from the lockfile |
-| `pnpm dev` | Start the Next.js development server |
+| `pnpm dev` | Start the Next.js HTTPS development server on localhost |
 | `pnpm lint` | Check source and configuration with ESLint |
 | `pnpm typecheck` | Generate route types and run strict TypeScript checks |
 | `pnpm build` | Produce the production build |
-| `pnpm start` | Serve a completed production build |
+| `pnpm start` | Serve a completed production build behind the TLS endpoint |
 
 ## Supabase
 
-To enable the clients, copy [.env.example](.env.example) to `.env.local`. In your Supabase project's Connect dialog, find the project URL and publishable key.
+To enable the clients, copy [.env.example](.env.example) to `.env.local`. In your Supabase project's Connect dialog, find the HTTPS project URL and publishable key. Setting these values does not enable login. The public pages bypass session refresh.
 
 | Variable | Value |
 | --- | --- |
@@ -54,9 +54,9 @@ No cloud project, tables, policies or buckets are provisioned by this repository
 | Path | Responsibility |
 | --- | --- |
 | [src/app](src/app/) | App Router, root layout, page, icon and global Tailwind tokens |
-| [public/assets](public/assets/) | Original logo in lossless WebP |
+| [public/assets](public/assets/) | Original logo in lossless WebP and local provider artwork |
 | [src/lib/supabase](src/lib/supabase/) | Browser and server access to Auth, Postgres and Storage |
-| [src/features](src/features/) | Feature-local code as capabilities are added |
+| [src/features](src/features/) | Landing and authentication components, copy and scoped styles |
 | [src/components/ui](src/components/ui/), [src/hooks](src/hooks/), [src/types](src/types/) | Shared UI, hooks and types as needed |
 | [UI_GUIDE.md](UI_GUIDE.md) | Visual system, interaction and accessibility conventions |
 | [dojo-vault](dojo-vault/) | Human-readable Markdown memory |
